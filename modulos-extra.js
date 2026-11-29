@@ -598,3 +598,20 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+// ==========================================================
+// ENLACE A LA GUÍA DE ALTA EN INDUSTRIA (REBT / RITE)
+// Se añade al menú justo debajo de "Instalaciones Interiores"
+// ==========================================================
+(function () {
+    'use strict';
+    function init() {
+        if (document.getElementById('enlace-guia-industria')) return;
+        var ref = document.querySelector('.menu-sidebar a[onclick*="vista-interiores"]');
+        if (!ref || !ref.parentElement) return;
+        var li = document.createElement('li');
+        li.innerHTML = '<a id="enlace-guia-industria" href="guia-alta-industria.html" target="_blank" rel="noopener noreferrer"><span>🏭 Alta en Industria (REBT / RITE)</span></a>';
+        ref.parentElement.insertAdjacentElement('afterend', li);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
