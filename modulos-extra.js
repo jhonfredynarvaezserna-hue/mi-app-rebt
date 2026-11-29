@@ -590,6 +590,7 @@
             var banner = u.querySelector('.banner-urgencias');
             if (banner && banner.nextSibling) u.insertBefore(d, banner.nextSibling); else u.appendChild(d);
             document.getElementById('pp-btn-urg').onclick = function () { abrir('urgencia'); };
+
         }
         var h = (location.hash || '').toLowerCase();
         var mapa = { '#presupuesto-urgencia': 'urgencia', '#presupuesto-averia': 'averia', '#presupuesto-clima': 'clima' };
@@ -614,4 +615,32 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
+})();
+// ==========================================================
+// LIMPIEZA: quita fotos de stock y bloques vacíos
+// ==========================================================
+(function () {
+    'use strict';
+    function limpiar() {
+        // 1. Fotos de Unsplash (son de stock, no tuyas): se quita su bloque entero
+        document.querySelectorAll('img[src*="unsplash"]').forEach(function (img) {
+            var b = img.closest('.seccion-bloque');
+            if (b) b.remove(); else img.remove();
+        });
+        // 2. Biblioteca Técnica vacía
+        document.querySelectorAll('.seccion-bloque h2').forEach(function (h) {
+            if (h.textContent.indexOf('Biblioteca Técnica') !== -1) {
+                var b = h.closest('.seccion-bloque');
+                if (b) b.remove();
+            }
+        });
+        // 3. Foto del taller: solo se quita si el archivo no existe
+        document.querySelectorAll('img[src="tu-imagen-taller.jpg"]').forEach(function (img) {
+            function quitar() { if (img.parentElement) img.parentElement.remove(); }
+            if (img.complete && img.naturalWidth === 0) quitar();
+            else img.addEventListener('error', quitar);
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiar);
+    else limpiar();
 })();
