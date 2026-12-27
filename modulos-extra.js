@@ -612,6 +612,7 @@
         var li = document.createElement('li');
         li.innerHTML = '<a id="enlace-guia-industria" href="guia-alta-industria.html" target="_blank" rel="noopener noreferrer"><span>🏭 Alta en Industria (REBT / RITE)</span></a>';
         ref.parentElement.insertAdjacentElement('afterend', li);
+    
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
@@ -643,4 +644,95 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', limpiar);
     else limpiar();
+})();
+// ==========================================
+// J.F 2.0 - LABORATORIO TÉCNICO AVANZADO
+// ==========================================
+(function () {
+    'use strict';
+
+    function instalarLaboratorioJF() {
+        if (document.getElementById('enlace-laboratorio-jf')) return;
+
+        const menu = document.querySelector('.menu-sidebar');
+        if (!menu) return;
+
+        const enlaces = Array.from(menu.querySelectorAll('a'));
+
+        const referencia = document.getElementById('lab-enlace') ||
+            enlaces.find(a => a.textContent.includes('Domótica KNX'));
+
+        const elemento = referencia?.closest('li');
+        if (!elemento) return;
+
+        const li = document.createElement('li');
+
+        li.innerHTML = `
+            <a id="enlace-laboratorio-jf"
+               href="./jf-laboratorio-tecnico.html"
+               target="_blank"
+               rel="noopener noreferrer">
+               🧪 Laboratorio Técnico J.F 2.0
+            </a>
+        `;
+
+        elemento.insertAdjacentElement('afterend', li);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            instalarLaboratorioJF
+        );
+    } else {
+        instalarLaboratorioJF();
+    }
+
+    window.addEventListener('load', instalarLaboratorioJF);
+})();
+
+// ==========================================
+// J.F 2.0 - LABORATORIO TÉCNICO AVANZADO
+// ==========================================
+(function () {
+    'use strict';
+
+    function instalarLaboratorioJF() {
+        if (document.getElementById('enlace-laboratorio-jf')) return;
+
+        const menu = document.querySelector('.menu-sidebar');
+        if (!menu) return;
+
+        const enlaces = Array.from(menu.querySelectorAll('a'));
+
+        const referencia = document.getElementById('lab-enlace') ||
+            enlaces.find(a => a.textContent.includes('Domótica KNX'));
+
+        const elemento = referencia?.closest('li');
+        if (!elemento) return;
+
+        const li = document.createElement('li');
+
+        li.innerHTML = `
+            <a id="enlace-laboratorio-jf"
+               href="./jf-laboratorio-tecnico.html"
+               target="_blank"
+               rel="noopener noreferrer">
+               🧪 Laboratorio Técnico J.F 2.0
+            </a>
+        `;
+
+        elemento.insertAdjacentElement('afterend', li);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            instalarLaboratorioJF
+        );
+    } else {
+        instalarLaboratorioJF();
+    }
+
+    window.addEventListener('load', instalarLaboratorioJF);
 })();
