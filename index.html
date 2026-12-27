@@ -73,6 +73,37 @@
             .portada-grid { grid-template-columns: 1fr; }
             .circuito-grid { grid-template-columns: 1fr; }
         }
+        /* J.F - generador de croquis */
+        #vista-croquis-jf .jfcr-layout{display:grid;grid-template-columns:minmax(290px, .82fr) minmax(0,1.18fr);gap:18px;align-items:start}
+        #vista-croquis-jf .jfcr-form,#vista-croquis-jf .jfcr-preview{min-width:0}
+        #vista-croquis-jf h3{margin:0 0 12px;color:var(--azul-brillante)}
+        #vista-croquis-jf label{display:grid;gap:6px;color:#cbd5e1;font-size:.88rem}
+        #vista-croquis-jf input,#vista-croquis-jf select,#vista-croquis-jf textarea{width:100%;min-width:0}
+        #vista-croquis-jf textarea{margin:8px 0;resize:vertical}
+        #vista-croquis-jf .jfcr-muted{color:#a7bacb;font-size:.86rem;line-height:1.55}
+        #vista-croquis-jf .jfcr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+        #vista-croquis-jf .jfcr-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+        #vista-croquis-jf .jfcr-secondary{background:var(--input-bg);border:1px solid var(--bordes)}
+        #vista-croquis-jf .jfcr-title-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+        #vista-croquis-jf .jfcr-title-row h3{margin:0}
+        #vista-croquis-jf .jfcr-room{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--bordes);border-radius:8px;margin-top:8px;background:#10202d}
+        #vista-croquis-jf .jfcr-room-header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+        #vista-croquis-jf .jfcr-room-header button{background:#773b3b;white-space:nowrap;padding:9px}
+        #vista-croquis-jf .jfcr-room .jfcr-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:1/-1}
+        #vista-croquis-jf .jfcr-room .jfcr-num input{padding:8px}
+        #vista-croquis-jf .jfcr-thermal{grid-column:1/-1}
+        #vista-croquis-jf .jfcr-tag{font-size:.77rem;padding:5px 9px;border:1px solid #7691a0;border-radius:20px;color:#cbd5e1}
+        #vista-croquis-jf .jfcr-paper{background:#e8eef3;padding:10px;border-radius:8px;overflow-x:auto;margin:10px 0}
+        #vista-croquis-jf .jfcr-paper svg{display:block;width:100%;height:auto;min-width:420px;max-width:1000px;margin:auto}
+        #vista-croquis-jf .jfcr-empty{min-height:180px;display:grid;place-items:center;text-align:center;padding:25px;border:1px dashed #3a526a;border-radius:8px;margin:14px 0;color:#a7bacb}
+        #vista-croquis-jf .jfcr-review{line-height:1.6;font-size:.88rem;margin:14px 0}
+        #vista-croquis-jf .jfcr-review h4,#vista-croquis-jf .jfcr-normas h4{margin:8px 0;color:#b1dce7}
+        #vista-croquis-jf .jfcr-normas{padding:12px;border:1px solid var(--bordes);border-radius:8px;margin-top:14px;background:#10202d}
+        #vista-croquis-jf .jfcr-normas a{color:#61c7ec}
+        #vista-croquis-jf #jfcr-generar:disabled,#vista-croquis-jf #jfcr-interpretar:disabled{opacity:.55;cursor:not-allowed}
+        #vista-croquis-jf hr{border:0;border-top:1px solid var(--bordes);margin:14px 0}
+        @media(max-width:1100px){#vista-croquis-jf .jfcr-layout{grid-template-columns:1fr}}
+        @media(max-width:480px){#vista-croquis-jf .jfcr-fields{grid-template-columns:1fr}#vista-croquis-jf .jfcr-paper svg{min-width:360px}#vista-croquis-jf .jfcr-room{padding:8px}}
     </style>
 </head>
 <body>
@@ -105,6 +136,7 @@
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-ict')"><span>📡 Consultas ICT-2</span></a></li>
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-electrotecnia')"><span>📖 Apuntes Electrotecnia</span></a></li>
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-interiores')"><span>⚡ Instalaciones Interiores</span></a></li>
+                            <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-croquis-jf')"><span>📐 Croquis eléctricos y climatización</span></a></li>
                         </ul>
                     </div>
 
@@ -543,10 +575,10 @@
                 <div class="seccion-bloque" style="text-align: center; padding: 30px;">
                     <div style="display: flex; justify-content: center; margin-bottom: 15px;">
                         <div id="elena-avatar-container" style="position: relative; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--azul-brillante); box-shadow: 0 0 20px rgba(24, 143, 167, 0.4); overflow: hidden; background: #131e2b; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
-                            <img id="avatar-elena-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23122434'/><circle cx='50' cy='38' r='18' fill='%23188fa7'/><path d='M14 92c4-22 20-32 36-32s32 10 36 32z' fill='%23188fa7'/><text x='50' y='46' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='bold' fill='%23fff'>E</text></svg>" alt="Elena Ingeniera Técnica" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img id="avatar-elena-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23122434'/><circle cx='50' cy='38' r='18' fill='%23188fa7'/><path d='M14 92c4-22 20-32 36-32s32 10 36 32z' fill='%23188fa7'/><text x='50' y='46' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='bold' fill='%23fff'>E</text></svg>" alt="Elena, asistente virtual" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                     </div>
-                    <h3 style="color: var(--azul-brillante); margin-bottom: 5px;">Elena · Ingeniera Técnica Virtual</h3>
+                    <h3 style="color: var(--azul-brillante); margin-bottom: 5px;">Elena · Asistente de inteligencia artificial</h3>
                     <p style="color: #94a3b8; max-width: 600px; margin: 0 auto 20px auto;">Consulta por voz sobre REBT, RITE, ITC-BT-52, caídas de tensión y esquemas eléctricos.</p>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                         <button type="button" id="btn-hablar-asesor" style="font-size: 1.1rem; padding: 14px 25px; border-radius: 30px; background-color: var(--azul-tecnico);">🎙️ Hablar con Elena</button>
@@ -554,6 +586,58 @@
                     </div>
                     <p id="status-voz" style="color: #a0aec0; margin-top: 15px;">Pulsa para realizar tu consulta verbal.</p>
                     <div id="respuesta-voz-box" class="oculto resultado-caja" style="text-align: left;"></div>
+                    <button type="button" id="jfcr-desde-elena" style="margin-top:16px;background:var(--verde-ia);color:#08241b">📐 Preparar croquis a partir de la conversación</button>
+                </div>
+            </section>
+
+            <!-- ==================== CROQUIS TÉCNICO J.F ==================== -->
+            <section id="vista-croquis-jf" class="vista-section oculto">
+                <header>
+                    <button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button>
+                    <h1>Generador de croquis con Elena</h1>
+                    <p class="jfcr-muted">Electricidad, climatización y suelo radiante. Crea una propuesta conceptual por estancias, revisa las cantidades y exporta el dibujo.</p>
+                </header>
+                <div class="jfcr-layout">
+                    <div class="seccion-bloque jfcr-form">
+                        <h3>Datos de la instalación</h3>
+                        <label for="jfcr-descripcion">Descripción o consulta a Elena</label>
+                        <textarea id="jfcr-descripcion" rows="4" maxlength="4000" placeholder="Vivienda de 90 m², tres dormitorios, dos baños, cocina y salón. Aire acondicionado en salón y suelo radiante en dormitorios."></textarea>
+                        <div class="jfcr-actions">
+                            <button type="button" id="jfcr-interpretar">Preparar con Elena</button>
+                            <button type="button" id="jfcr-ejemplo" class="jfcr-secondary">Cargar ejemplo</button>
+                        </div>
+                        <small class="jfcr-muted">La consulta se envía a Gemini solo al pulsar «Preparar con Elena». Revisa los datos que devuelva antes de generar.</small>
+                        <div class="jfcr-fields">
+                            <label>Superficie total (m²)<input id="jfcr-area" type="number" min="1" max="2000" step="0.1" placeholder="90"></label>
+                            <label>Tipo de croquis<select id="jfcr-modo"><option value="ambos">Electricidad + climatización</option><option value="electricidad">Electricidad</option><option value="clima">Climatización / suelo radiante</option></select></label>
+                        </div>
+                        <div id="jfcr-estado" role="status" class="jfcr-muted"></div>
+                        <div id="jfcr-faltantes" class="jfcr-muted" hidden></div>
+                        <hr>
+                        <div class="jfcr-title-row"><h3>Estancias</h3><button type="button" id="jfcr-agregar" class="jfcr-secondary">+ Añadir estancia</button></div>
+                        <p class="jfcr-muted">Las cantidades iniciales son ilustrativas y editables; no representan los mínimos reglamentarios.</p>
+                        <div id="jfcr-estancias"></div>
+                        <button type="button" id="jfcr-generar" style="width:100%;margin-top:12px;background:var(--verde-ia);color:#08241b">Generar croquis</button>
+                    </div>
+                    <div class="seccion-bloque jfcr-preview">
+                        <div class="jfcr-title-row"><h3>Vista técnica</h3><span class="jfcr-tag">Sin escala</span></div>
+                        <div id="jfcr-vacio" class="jfcr-empty">Introduce las estancias o carga el ejemplo para generar el croquis.</div>
+                        <div id="jfcr-resultado" hidden>
+                            <p id="jfcr-resumen" class="jfcr-muted"></p>
+                            <div id="jfcr-dibujo" class="jfcr-paper"></div>
+                            <div class="jfcr-actions">
+                                <button type="button" id="jfcr-svg">Descargar SVG</button>
+                                <button type="button" id="jfcr-pdf" class="jfcr-secondary">Imprimir / Guardar PDF</button>
+                            </div>
+                            <div id="jfcr-revision" class="jfcr-review"></div>
+                        </div>
+                        <div class="jfcr-normas">
+                            <h4>Referencias oficiales</h4>
+                            <p><a href="https://boe.es/eli/es/rd/2002/08/02/842/con" target="_blank" rel="noopener noreferrer">REBT — ITC-BT-25 y BT-27 (BOE) ↗</a></p>
+                            <p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-15820" target="_blank" rel="noopener noreferrer">RITE — RD 1027/2007 (BOE) ↗</a></p>
+                            <small class="jfcr-muted">Consulta el texto vigente. El generador no comprueba automáticamente el cumplimiento normativo ni sustituye el proyecto o memoria de un profesional habilitado.</small>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1613,5 +1697,249 @@
 <!-- NUEVAS IMÁGENES PROFESIONALES J.F -->
 <script src="./jf-fotos.js" defer></script>
 
+<script>
+(function(){
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const tipos = [
+        ['dormitorio','Dormitorio'], ['salon','Salón'], ['cocina','Cocina'],
+        ['bano','Baño'], ['pasillo','Pasillo'], ['recibidor','Recibidor'],
+        ['despensa','Despensa'], ['otro','Otra estancia']
+    ];
+    const climas = [['ninguno','Sin definir / ninguno'],['split','Split'],['conductos','Conductos'],
+        ['radiante','Suelo radiante'],['radiador','Radiadores'],['otro','Otro equipo']];
+    const namespace = 'http://www.w3.org/2000/svg';
+    let actual = null;
+    let ocupado = false;
+    const run = () => {
+        if (!$('jfcr-estancias')) return;
+        const habitaciones = $('jfcr-estancias');
+        const estado = (texto) => { $('jfcr-estado').textContent = texto; };
+        const marcarCambios = () => {
+            if (actual) estado('Hay cambios sin dibujar. Pulsa Generar croquis para actualizar la vista.');
+            $('jfcr-svg').disabled = !!actual;
+            $('jfcr-pdf').disabled = !!actual;
+        };
+        const etiqueta = (texto, control) => {
+            const l = document.createElement('label');
+            l.append(document.createTextNode(texto),control);
+            return l;
+        };
+        const select = (opciones, value, clase) => {
+            const el = document.createElement('select');
+            el.className = clase;
+            opciones.forEach(([v,t]) => { const op = new Option(t,v); el.add(op); });
+            el.value = opciones.some(o=>o[0]===value) ? value : opciones[0][0];
+            return el;
+        };
+        const num = (value,min,max,clase,step=1) => {
+            const el=document.createElement('input');el.type='number';el.min=min;el.max=max;el.step=step;el.className=clase;
+            el.value=value == null ? '' : value; return el;
+        };
+        function agregar(datos={}) {
+            if (habitaciones.children.length >= 16) { estado('Máximo de 16 estancias por croquis.'); return; }
+            const card=document.createElement('div');card.className='jfcr-room';
+            const tipo = select(tipos,datos.tipo || 'otro','jfcr-tipo');
+            const nombre=document.createElement('input');nombre.type='text';nombre.maxLength=35;nombre.className='jfcr-nombre';nombre.value=datos.nombre||'Estancia '+(habitaciones.children.length+1);
+            const cab=document.createElement('div');cab.className='jfcr-room-header';
+            const eliminar=document.createElement('button');eliminar.type='button';eliminar.textContent='Quitar';eliminar.addEventListener('click',()=>{card.remove();marcarCambios();});
+            cab.append(etiqueta('Nombre',nombre),eliminar);
+            card.append(cab,etiqueta('Tipo',tipo),etiqueta('Superficie (m², opcional)',num(datos.area,1,1000,'jfcr-area-r',0.1)));
+            const puntos=document.createElement('div');puntos.className='jfcr-num';
+            puntos.append(etiqueta('Luces',num(datos.luces??1,0,30,'jfcr-luces')),etiqueta('Interruptores',num(datos.interruptores??1,0,30,'jfcr-interruptores')),etiqueta('Tomas',num(datos.tomas??0,0,30,'jfcr-tomas')));
+            const termico=etiqueta('Climatización prevista',select(climas,datos.clima||'ninguno','jfcr-clima'));termico.className='jfcr-thermal';
+            card.append(puntos,termico);
+            card.addEventListener('input',marcarCambios);
+            card.addEventListener('change',marcarCambios);
+            habitaciones.append(card);
+            marcarCambios();
+        }
+        function ejemplo(){
+            $('jfcr-area').value=90;$('jfcr-modo').value='ambos';
+            $('jfcr-descripcion').value='Ejemplo conceptual: vivienda de 90 m² con tres dormitorios, dos baños, cocina, salón y pasillo. Split en salón y suelo radiante en dormitorios.';
+            habitaciones.replaceChildren();
+            [['Dormitorio 1','dormitorio',3,'radiante'],['Dormitorio 2','dormitorio',3,'radiante'],['Dormitorio 3','dormitorio',3,'radiante'],
+                ['Baño 1','bano',1,'ninguno'],['Baño 2','bano',1,'ninguno'],['Cocina','cocina',3,'ninguno'],
+                ['Salón','salon',4,'split'],['Pasillo','pasillo',1,'ninguno']]
+              .forEach(([nombre,tipo,tomas,clima])=>agregar({nombre,tipo,tomas,clima}));
+            $('jfcr-faltantes').hidden=false;
+            $('jfcr-faltantes').textContent='Ejemplo editable: faltan medidas, posición de huecos y equipos, y comprobación de puntos mínimos. Los números son solo de muestra.';
+            estado('Ejemplo cargado. Revisa las estancias y pulsa Generar croquis.');
+        }
+        function validarAI(data) {
+            if(!data || !Array.isArray(data.estancias) || !data.estancias.length || data.estancias.length>16) throw new Error('Elena no devolvió una lista válida de estancias. Puedes añadirlas manualmente.');
+            const n = (v,max,def) => typeof v==='number' && Number.isInteger(v) && v>=0 && v<=max ? v : def;
+            return {
+                area: typeof data.superficie==='number' && data.superficie>0 && data.superficie<=2000 ? data.superficie : '',
+                modo: ['electricidad','clima','ambos'].includes(data.modo)?data.modo:'ambos',
+                estancias: data.estancias.map(r=>({
+                    nombre: typeof r.nombre==='string' && r.nombre.trim()?r.nombre.trim().slice(0,35):'Estancia',
+                    tipo: tipos.some(t=>t[0]===r.tipo)?r.tipo:'otro',
+                    area: typeof r.area==='number' && r.area>0 && r.area<=1000?r.area:null,
+                    luces:n(r.luces,30,1),interruptores:n(r.interruptores,30,1),tomas:n(r.tomas,30,0),
+                    clima:climas.some(c=>c[0]===r.clima)?r.clima:'ninguno'
+                })),
+                faltantes:Array.isArray(data.faltantes)?data.faltantes.filter(t=>typeof t==='string').slice(0,6).map(t=>t.slice(0,180)):[]
+            };
+        }
+        async function interpretar(){
+            if(ocupado)return;
+            const descripcion=$('jfcr-descripcion').value.trim();
+            if(!descripcion){estado('Describe la vivienda o instalación que quieres representar.');return;}
+            if(habitaciones.children.length && !window.confirm('Se sustituirá la lista actual de estancias por los datos que extraiga Elena. ¿Continuar?'))return;
+            ocupado=true;$('jfcr-interpretar').disabled=true;
+            estado('Elena está organizando la información...');
+            try{
+                const instrucciones='Eres un extractor de datos para un croquis conceptual. Devuelve únicamente JSON válido sin markdown ni explicaciones. No calcules cumplimiento, potencia, medidas, cantidades ni ubicaciones. Extrae solo las estancias y superficie expresamente mencionadas. Si falta un dato numérico, usa null. Si se menciona una zona con varias habitaciones, crea una por habitación. Si el usuario no indica a qué estancia corresponde la climatización, no inventes la ubicación: clima ninguno y anota el dato faltante. Usa este esquema exacto: {"superficie":90,"modo":"ambos","estancias":[{"nombre":"Dormitorio 1","tipo":"dormitorio","area":null,"luces":null,"interruptores":null,"tomas":null,"clima":"ninguno"}],"faltantes":["Medidas pendientes"]}. tipo: dormitorio,salon,cocina,bano,pasillo,recibidor,despensa,otro. clima: ninguno,split,conductos,radiante,radiador,otro. modo: electricidad,clima,ambos. Texto a interpretar:\n';
+                const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:instrucciones+descripcion.slice(0,4000)})});
+                const json=await res.json().catch(()=>({}));
+                if(!res.ok)throw new Error(json.error||'No se pudo consultar a Elena.');
+                const texto=String(json.text||'').trim();
+                const limpio=texto.replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'');
+                const data=validarAI(JSON.parse(limpio));
+                habitaciones.replaceChildren();
+                $('jfcr-area').value=data.area;$('jfcr-modo').value=data.modo;
+                data.estancias.forEach(agregar);
+                $('jfcr-faltantes').hidden=false;
+                $('jfcr-faltantes').textContent='Revisa: '+(data.faltantes.length?data.faltantes.join(' · '):'medidas, equipos y número de puntos.')+' Si faltaban cantidades, se han utilizado marcadores ilustrativos (1 luz, 1 interruptor, 0 tomas).';
+                estado('Datos preparados. Edita las cantidades y pulsa Generar croquis.');
+            }catch(err){estado('No se pudieron interpretar los datos: '+(err instanceof SyntaxError?'la respuesta no era JSON válido. Añade las estancias manualmente.':err.message));}
+            finally{ocupado=false;$('jfcr-interpretar').disabled=false;}
+        }
+        const el = (name,attrs={},text) => {
+            const node=document.createElementNS(namespace,name);
+            Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));
+            if(text!==undefined)node.textContent=String(text);
+            return node;
+        };
+        function pintar(data) {
+            const svg=el('svg',{viewBox:'0 0 780 '+(150+Math.ceil(data.rooms.length/3)*162),role:'img','aria-label':'Croquis conceptual de estancias; distribución y puntos simbólicos sin escala','font-family':'Arial, sans-serif'});
+            const H=150+Math.ceil(data.rooms.length/3)*162;
+            svg.append(el('rect',{width:780,height:H,fill:'#fff'}));
+            svg.append(el('text',{x:25,y:28,fill:'#102c3e','font-size':19,'font-weight':700},'J.F  |  Croquis conceptual'));
+            svg.append(el('text',{x:25,y:49,fill:'#475569','font-size':12},(data.area?data.area+' m² declarados · ':'Superficie no indicada · ')+'Distribución ilustrativa · Sin escala'));
+            const electricidad=data.modo!=='clima', clima=data.modo!=='electricidad';
+            const defs=el('defs');const pat=el('pattern',{id:'jfcr-radiant',width:10,height:10,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+            pat.append(el('line',{x1:0,y1:0,x2:0,y2:10,stroke:'#e87936','stroke-width':2,opacity:.35}));defs.append(pat);svg.append(defs);
+            function simbolo(tipo,x,y,n){
+                const g=el('g',{transform:'translate('+x+' '+y+')',stroke:'#2563eb','stroke-width':1.5,fill:'none'});
+                if(tipo==='luz'){g.setAttribute('stroke','#b45309');g.append(el('circle',{r:8}),el('path',{d:'M-5 -5L5 5M-5 5L5 -5'}));}
+                if(tipo==='interruptor'){g.setAttribute('stroke','#15803d');g.append(el('circle',{r:4}),el('path',{d:'M3 -3L10 -10'}));}
+                if(tipo==='toma'){g.append(el('circle',{r:8}),el('path',{d:'M-3 -3v6M3 -3v6'}));}
+                g.append(el('text',{x:15,y:4,stroke:'none',fill:'#334155','font-size':12,'font-weight':700},'× '+n));
+                return g;
+            }
+            data.rooms.forEach((r,i)=>{
+                const x=25+(i%3)*245,y=65+Math.floor(i/3)*162,w=240,h=157;
+                const g=el('g');
+                g.append(el('rect',{x,y,width:w,height:h,fill:'#f8fafc',stroke:'#324a5c','stroke-width':2}));
+                g.append(el('text',{x:x+12,y:y+25,'font-size':15,'font-weight':700,fill:'#18364a'},r.nombre.length>25?r.nombre.slice(0,24)+'…':r.nombre));
+                g.append(el('text',{x:x+12,y:y+44,'font-size':11,fill:'#64748b'},r.area?r.area+' m²':'Superficie pendiente'));
+                if(electricidad){
+                    g.append(simbolo('luz',x+20,y+67,r.luces),simbolo('interruptor',x+97,y+67,r.interruptores),simbolo('toma',x+171,y+67,r.tomas));
+                    if(r.tipo==='bano'||r.tipo==='cocina')g.append(el('text',{x:x+12,y:y+92,'font-size':10,fill:'#8a4b11'},'Ubicación de puntos pendiente de revisión'));
+                }
+                if(clima && r.clima!=='ninguno'){
+                    const yy=electricidad?y+103:y+64;
+                    if(r.clima==='radiante'){
+                        g.append(el('rect',{x:x+12,y:yy,width:216,height:39,rx:4,fill:'url(#jfcr-radiant)',stroke:'#d97706'}));
+                        g.append(el('text',{x:x+22,y:yy+24,'font-size':11,'font-weight':700,fill:'#713f12'},'Zona suelo radiante · sin trazado'));
+                    }else{
+                        g.append(el('rect',{x:x+12,y:yy,width:216,height:35,rx:4,fill:'#dbeafe',stroke:'#60a5fa'}));
+                        g.append(el('text',{x:x+22,y:yy+21,'font-size':12,fill:'#1e40af','font-weight':700},climas.find(c=>c[0]===r.clima)?.[1]||r.clima));
+                    }
+                }
+                if(clima && r.clima==='ninguno')g.append(el('text',{x:x+12,y:y+125,'font-size':11,fill:'#64748b'},'Climatización no definida'));
+                svg.append(g);
+            });
+            const leyY=65+Math.ceil(data.rooms.length/3)*162+17;
+            if(electricidad){
+                svg.append(simbolo('luz',35,leyY, data.totals.luces),el('text',{x:90,y:leyY+4,'font-size':11,fill:'#334155'},'Luces'));
+                svg.append(simbolo('interruptor',240,leyY,data.totals.interruptores),el('text',{x:305,y:leyY+4,'font-size':11,fill:'#334155'},'Interruptores'));
+                svg.append(simbolo('toma',505,leyY,data.totals.tomas),el('text',{x:570,y:leyY+4,'font-size':11,fill:'#334155'},'Tomas'));
+            }
+            if(clima)svg.append(el('text',{x:25,y:leyY+25,'font-size':11,fill:'#92400e'},'Zonas térmicas señaladas · equipos, colector y circuitos por dimensionar'));
+            svg.append(el('text',{x:25,y:H-10,'font-size':10,fill:'#475569'},'No representa posiciones, recorridos, paredes reales o cumplimiento. Requiere verificación técnica.'));
+            return svg;
+        }
+        function generar(){
+            try{
+                if(!habitaciones.children.length)throw new Error('Añade al menos una estancia.');
+                const areaForm=$('jfcr-area');
+                if(areaForm.value&&!areaForm.checkValidity())throw new Error('Comprueba la superficie total.');
+                const rooms=Array.from(habitaciones.children).map(card=>{
+                    const val=sel=>card.querySelector(sel);
+                    const check=sel=>{const f=val(sel);if(f.value===''||!f.checkValidity())throw new Error('Revisa las cantidades y superficies de las estancias.');return Number(f.value);};
+                    const name=val('.jfcr-nombre').value.trim();
+                    if(!name)throw new Error('Pon un nombre a cada estancia.');
+                    const a=val('.jfcr-area-r');
+                    if(a.value&&!a.checkValidity())throw new Error('Revisa la superficie de '+name+'.');
+                    return {nombre:name,tipo:val('.jfcr-tipo').value,area:a.value?Number(a.value):null,luces:check('.jfcr-luces'),interruptores:check('.jfcr-interruptores'),tomas:check('.jfcr-tomas'),clima:val('.jfcr-clima').value};
+                });
+                const data={area:areaForm.value?Number(areaForm.value):null,modo:$('jfcr-modo').value,rooms,totals:{luces:0,interruptores:0,tomas:0}};
+                rooms.forEach(r=>Object.keys(data.totals).forEach(k=>data.totals[k]+=r[k]));
+                if(data.modo==='clima'&&!rooms.some(r=>r.clima!=='ninguno'))throw new Error('Selecciona el sistema de climatización de al menos una estancia.');
+                const svg=pintar(data);
+                $('jfcr-dibujo').replaceChildren(svg);
+                $('jfcr-vacio').hidden=true;$('jfcr-vacio').style.display='none';
+                $('jfcr-resultado').hidden=false;
+                $('jfcr-svg').disabled=false;$('jfcr-pdf').disabled=false;
+                $('jfcr-resumen').textContent=rooms.length+' estancias · '+(data.area?data.area+' m² declarados':'Superficie no indicada')+(data.modo!=='clima'?' · '+data.totals.luces+' luces, '+data.totals.interruptores+' interruptores y '+data.totals.tomas+' tomas':'');
+                const revisión=[];
+                if(data.modo!=='clima'){
+                    revisión.push('REBT: comprobar número mínimo de puntos por estancia (ITC-BT-25), clasificación y previsión de cargas. Las cantidades no están verificadas.');
+                    if(rooms.some(r=>r.tipo==='bano'))revisión.push('Baños: comprobar volúmenes y emplazamiento permitido según ITC-BT-27; el croquis no ubica tomas físicamente.');
+                }
+                if(data.modo!=='electricidad'){
+                    revisión.push('RITE: calcular cargas térmicas por estancia, seleccionar equipos, comprobar ventilación, regulación y documentación.');
+                    if(rooms.some(r=>r.clima==='radiante'))revisión.push('Suelo radiante: definir superficie útil calefactable, aislamiento, pavimento, temperatura de impulsión, pérdidas de carga, colector, caudales y longitud/separación de circuitos. No se han calculado.');
+                    if(rooms.some(r=>r.clima==='split'||r.clima==='conductos'))revisión.push('Climatización: confirmar potencia, ubicación, desagües, equipos exteriores, alimentación y recorridos reales.');
+                }
+                const suma=rooms.reduce((s,r)=>s+(r.area||0),0);
+                if(data.area&&suma>data.area+0.1)revisión.push('Revisar superficies: la suma introducida supera la superficie total declarada.');
+                if(rooms.some(r=>!r.area))revisión.push('Faltan superficies de algunas estancias. El tamaño de las cajas es ilustrativo.');
+                const rev=$('jfcr-revision');rev.replaceChildren();const titulo=document.createElement('h4');titulo.textContent='Comprobaciones pendientes';const ul=document.createElement('ul');
+                revisión.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);});rev.append(titulo,ul);
+                actual={data,svg,revisión};estado('Croquis actualizado. Puedes descargarlo o imprimirlo.');
+            }catch(err){estado(err.message);}
+        }
+        function descargar(){
+            if(!actual)return;
+            const blob=new Blob([new XMLSerializer().serializeToString(actual.svg)],{type:'image/svg+xml;charset=utf-8'});
+            const url=URL.createObjectURL(blob);
+            const a=document.createElement('a');a.href=url;a.download='JF-Croquis-conceptual.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+        }
+        function imprimir(){
+            if(!actual)return;
+            const w=window.open('','_blank','width=980,height=760');
+            if(!w){estado('El navegador bloqueó la ventana de impresión. Permite ventanas emergentes o descarga el SVG.');return;}
+            const d=w.document;d.title='J.F - Croquis conceptual';
+            const style=d.createElement('style');style.textContent='body{font-family:Arial,sans-serif;color:#102c3e;margin:24px}svg{width:100%;height:auto;max-height:75vh}li{margin:5px 0;font-size:12px}button{padding:10px;margin-bottom:10px}@media print{button{display:none}body{margin:0}svg{max-height:210mm}}';d.head.append(style);
+            const btn=d.createElement('button');btn.textContent='Imprimir / Guardar PDF';btn.onclick=()=>w.print();
+            const p=d.createElement('p');p.textContent='Propuesta conceptual — no es documentación de ejecución ni certificación.';
+            const ul=d.createElement('ul');actual.revisión.forEach(t=>{const li=d.createElement('li');li.textContent=t;ul.append(li);});
+            d.body.append(btn,p,d.importNode(actual.svg,true),ul);w.focus();
+        }
+        $('jfcr-agregar').addEventListener('click',()=>agregar());
+        $('jfcr-ejemplo').addEventListener('click',()=>{if(!habitaciones.children.length||window.confirm('¿Sustituir las estancias por el ejemplo?'))ejemplo();});
+        $('jfcr-interpretar').addEventListener('click',interpretar);
+        $('jfcr-generar').addEventListener('click',generar);
+        $('jfcr-svg').addEventListener('click',descargar);
+        $('jfcr-pdf').addEventListener('click',imprimir);
+        $('jfcr-area').addEventListener('input',marcarCambios);
+        $('jfcr-modo').addEventListener('change',marcarCambios);
+        $('jfcr-descripcion').addEventListener('input',()=>{if(actual)estado('Has cambiado la descripción; pulsa Preparar con Elena si deseas actualizar las estancias.');});
+        $('jfcr-desde-elena')?.addEventListener('click',()=>{
+            const caja=$('respuesta-voz-box');
+            const consultas=caja?Array.from(caja.querySelectorAll('strong')).filter(n=>n.textContent.trim()==='Tú:').map(n=>n.parentElement.textContent.replace(/^Tú:\s*/,'')):[];
+            if(consultas.length)$('jfcr-descripcion').value=consultas.join('\n').slice(-4000);
+            abrirModuloDirecto('vista-croquis-jf');
+            estado(consultas.length?'He recuperado tus últimas consultas. Revísalas y pulsa Preparar con Elena.':'Describe tu vivienda o instalación. Puedes introducir las estancias manualmente.');
+        });
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+</script>
 </body>
 </html>
