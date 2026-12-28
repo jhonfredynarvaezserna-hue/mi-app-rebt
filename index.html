@@ -1099,96 +1099,21 @@
 
             <!-- ==================== VISTA VEHÍCULO ELÉCTRICO ==================== -->
             <section id="vista-ve" class="vista-section oculto">
-                <header>
-                    <button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button>
-                    <h1>🚗 Vehículo Eléctrico (ITC-BT-52)</h1>
-                </header>
-
-                <div class="seccion-bloque">
-                    <h3 style="color: var(--azul-brillante); margin-top: 0;">⚡ Calculadora de Punto de Carga VE</h3>
-                    <div class="calc-grid">
-                        <div class="calc-field">
-                            <label>Potencia del Cargador:</label>
-                            <select id="ve-potencia">
-                                <option value="3.7">3,7 kW (Monofásico 16A)</option>
-                                <option value="7.4" selected>7,4 kW (Monofásico 32A)</option>
-                                <option value="11">11 kW (Trifásico 16A)</option>
-                                <option value="22">22 kW (Trifásico 32A)</option>
-                            </select>
-                        </div>
-                        <div class="calc-field">
-                            <label>Longitud de la Línea (m):</label>
-                            <input type="number" id="ve-longitud" value="25" min="1" max="250">
-                        </div>
-                    </div>
-                    <button type="button" onclick="calcularVE()" style="width: 100%;">⚡ Dimensionar Protecciones y Cable VE</button>
-                </div>
-
-                <div class="seccion-bloque" style="border-top: 3px solid var(--azul-brillante);">
-                    <h3 style="color: var(--azul-brillante); margin-top: 0;">📸 Inspección Visual: Puntos de Recarga (Wallbox)</h3>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">Instalación de estaciones de recarga Modo 3 para vehículos eléctricos según ITC-BT-52:</p>
-                    <div style="background: var(--input-bg); border: 1px solid var(--bordes); border-radius: 8px; padding: 10px; text-align: center; max-width: 400px; margin: 0 auto;">
-                        <img src="https://images.unsplash.com/photo-1647427145344-9bc0a855365e?auto=format&fit=crop&w=600&q=80" alt="Cargador Vehículo Eléctrico" style="width: 100%; max-height: 220px; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #0c1520;">
-                        <span style="display: block; font-size: 0.85rem; color: var(--azul-brillante); font-weight: bold; margin-top: 10px;">Wallbox y conector Tipo 2 para recarga vinculada</span>
-                    </div>
-                </div>
-
-                <div class="seccion-bloque">
-                    <h3>Protecciones Obligatorias y Esquemas</h3>
-                    <table class="tabla-normativa">
-                        <thead>
-                            <tr>
-                                <th>Esquema</th>
-                                <th>Descripción</th>
-                                <th>Ubicación Contador</th>
-                                <th>Caída Máxima</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Esquema 1</strong></td>
-                                <td>Colectivo con contador principal común para la recarga en garajes.</td>
-                                <td>Módulo de contadores exclusivo VE.</td>
-                                <td>1,5% línea principal</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Esquema 2</strong></td>
-                                <td>Línea individual desde el contador principal de la vivienda.</td>
-                                <td>Cuarto de contadores de la comunidad.</td>
-                                <td><strong>0,5%</strong> máx.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Esquema 3a / 3b</strong></td>
-                                <td>Línea individual con contador exclusivo para la estación de carga.</td>
-                                <td>Centralización de contadores comunitaria.</td>
-                                <td>1,5% máx.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Esquema 4a / 4b</strong></td>
-                                <td>Circuito adicional desde el cuadro general de la vivienda (unifamiliares).</td>
-                                <td>Cuadro General de Mando y Protección (CGMP).</td>
-                                <td><strong>1,5%</strong> máx.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <h4 style="color: var(--azul-brillante); margin-top: 20px;">Protecciones Exigidas y Normativa:</h4>
-                    <ul>
-                        <li><strong>Diferencial:</strong> Tipo A con detección de 6 mA DC (RDC-DD) o Tipo B para corriente continua pura.</li>
-                        <li><strong>Magnetotérmico (IGA/PIA):</strong> Curva C según potencia nominal con corte omnipolar (16A, 32A).</li>
-                        <li><strong>Sobretensiones:</strong> Protección combinada permanente (&gt; 275V) y transitoria (Tipo 2).</li>
-                        <li><strong>Rearme Automático:</strong> Obligatorio en Esquema 2 cuando se comparte contador de la vivienda.</li>
-                    </ul>
-
-                    <h4 style="color: var(--texto-brillante); margin-top: 15px;">Modos de Carga del Vehículo Eléctrico (UNE-EN 61851):</h4>
-                    <ul style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.6;">
-                        <li><strong>Modo 1:</strong> Toma doméstica sin comunicación (Prohibido para recarga habitual).</li>
-                        <li><strong>Modo 2:</strong> Cable con caja de control integrada (ICCB) conectado a Schuko (máx. 10A-16A).</li>
-                        <li><strong>Modo 3:</strong> Estación dedicada (Wallbox) con control continuo PWM y conector Tipo 2 Mennekes. (Estándar recomendado).</li>
-                        <li><strong>Modo 4:</strong> Carga rápida en corriente continua (DC - CCS Combo 2 / CHAdeMO) de 50 kW a 350 kW.</li>
-                    </ul>
-                </div>
-            </section>
+<header><button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button><h1>⚡ Centro técnico de recarga VE</h1></header>
+<style>
+#vista-ve .ve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}#vista-ve .ve-card{background:#10202d;border:1px solid var(--bordes);border-radius:12px;padding:18px;min-width:0}#vista-ve .ve-card h3{margin:0 0 12px;color:#75d8d1}#vista-ve .ve-card label{display:block;color:#a7bacb;font-size:.86rem;margin:10px 0 4px}#vista-ve .ve-card input,#vista-ve .ve-card select{width:100%;min-width:0;box-sizing:border-box}#vista-ve .ve-hero{display:flex;gap:22px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#102c37,#12202e);border:1px solid #286273;border-radius:12px;padding:24px;margin:0 0 18px;flex-wrap:wrap}#vista-ve .ve-hero h2{margin:0 0 10px;font-size:1.55rem}#vista-ve .ve-hero img{width:min(230px,100%);height:140px;object-fit:cover;border-radius:10px}#vista-ve .ve-soft{color:#a7bacb;font-size:.88rem;line-height:1.65}#vista-ve .ve-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}#vista-ve .ve-metrics>div{border:1px solid #304658;border-radius:9px;padding:12px;background:#101b27}#vista-ve .ve-metrics strong{display:block;color:#6ce3bc;font-size:1.35rem;margin-top:8px}#vista-ve .ve-flow{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:15px 0}#vista-ve .ve-node{background:#183747;border:1px solid #467689;border-radius:8px;min-width:95px;flex:1;padding:13px;text-align:center;display:grid;place-items:center;min-height:56px}#vista-ve .ve-arrow{align-self:center;color:#75d8d1;font-size:1.4rem}#vista-ve .ve-steps{display:grid;gap:10px;margin:15px 0}#vista-ve .ve-step{display:flex;align-items:start;gap:13px;background:#142534;border-radius:9px;padding:13px}#vista-ve .ve-step b:first-child{color:#70e1c4;min-width:28px}#vista-ve .ve-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}#vista-ve .ve-actions button{margin:0}#vista-ve .ve-warning{color:#f5c775;background:#362b1c;border:1px solid #7b6136;border-radius:8px;padding:12px;line-height:1.5;font-size:.86rem}#vista-ve .ve-link{color:#75d8ff;text-decoration:underline}#vista-ve .ve-check{display:flex!important;gap:8px;align-items:start;margin:10px 0!important}#vista-ve .ve-check input{width:auto!important;flex:none}#vista-ve .ve-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}#vista-ve .ve-nav button{background:#1b3444;color:#d4e5ef;margin:0}#vista-ve .ve-card button{margin-top:12px}#vista-ve [role=status]{white-space:pre-line}#vista-ve .ve-list{line-height:1.65;padding-left:22px}#vista-ve h2{color:#e5f4fb}#vista-ve .ve-section{scroll-margin:20px}
+</style>
+<div class="ve-hero"><div style="flex:1;min-width:220px"><h2>Instalaciones de recarga inteligente</h2><p class="ve-soft">Estudio previo, esquemas, comprobaciones, consumo y presupuesto de una instalación de recarga AC.</p><a class="ve-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-13681" target="_blank" rel="noopener">Consultar ITC-BT-52 consolidada en el BOE</a></div><img src="https://images.unsplash.com/photo-1647427145344-9bc0a855365e?auto=format&fit=crop&w=600&q=80" alt="Estación de recarga para vehículo eléctrico" onerror="this.hidden=true"></div>
+<nav class="ve-nav" aria-label="Herramientas de recarga"><button type="button" data-ve-go="jfve-calculo">Dimensionamiento</button><button type="button" data-ve-go="jfve-esquema">Esquemas e instalación</button><button type="button" data-ve-go="jfve-carga">Consumo y solar</button><button type="button" data-ve-go="jfve-compra">Materiales y presupuesto</button><button type="button" data-ve-go="jfve-test">Test</button></nav>
+<div class="seccion-bloque ve-section" id="jfve-calculo"><h2>Estudio eléctrico preliminar</h2><div class="ve-grid">
+<div class="ve-card"><h3>Datos de la línea</h3><label for="ve-potencia">Potencia nominal del cargador</label><select id="ve-potencia"><option value="3.68">3,68 kW · 230 V / 16 A</option><option value="7.36" selected>7,36 kW · 230 V / 32 A</option><option value="11.085">11,09 kW · 400 V / 16 A</option><option value="22.17">22,17 kW · 400 V / 32 A</option></select><label for="ve-longitud">Longitud unidireccional (m)</label><input id="ve-longitud" type="number" min="1" max="1000" value="25"><label for="jfve-seccion">Sección de cobre a comprobar (mm²)</label><select id="jfve-seccion"><option>2.5</option><option>4</option><option selected>6</option><option>10</option><option>16</option><option>25</option><option>35</option><option>50</option><option>70</option><option>95</option></select><label for="jfve-rho">Resistividad estimada (Ω·mm²/m)</label><input id="jfve-rho" type="number" min="0.015" max="0.04" step="0.001" value="0.022"><label for="jfve-lim">Objetivo de caída de tensión (%)</label><input id="jfve-lim" type="number" min="0.1" max="5" step="0.1" value="3"><button type="button" id="jfve-calcular">Comprobar caída de tensión</button></div>
+<div class="ve-card"><h3>Resultados orientativos</h3><div class="ve-metrics"><div>Intensidad<strong id="jfve-i">—</strong></div><div>Caída<strong id="jfve-dv">—</strong></div><div>Pérdidas<strong id="jfve-perd">—</strong></div></div><p id="jfve-resultado" role="status" class="ve-soft"></p><p class="ve-warning">No selecciona automáticamente el cable ni las protecciones. Faltan intensidad admisible según método de instalación, temperatura, agrupamiento, cortocircuito, tierra, selectividad y requisitos del fabricante. Cálculo resistivo AC simplificado, cos φ≈1 y fases equilibradas. El objetivo del 3 % es editable; la ITC-BT-52 §5.3 fija el límite general del 5 % del circuito de recarga.</p></div></div></div>
+<div class="seccion-bloque ve-section" id="jfve-esquema"><h2>Cómo se organiza la instalación</h2><div class="ve-grid"><div class="ve-card"><h3>Esquema de alimentación</h3><label for="jfve-tipo">Selecciona el caso</label><select id="jfve-tipo"><option value="1">1a / 1b / 1c · Troncal colectiva</option><option value="2">2 · Contador compartido vivienda + VE</option><option value="3">3a / 3b · Contador individual VE</option><option value="4a" selected>4a · Circuito adicional individual</option><option value="4b">4b · Servicios generales del garaje</option></select><div id="jfve-diagrama" class="ve-flow" aria-label="Diagrama funcional"></div><p id="jfve-explica" class="ve-soft"></p><p class="ve-soft">Diagrama funcional de estudio, no plano de conexión de bornes. Consulta los esquemas oficiales del apartado 3, figuras 5–12, para elegir la variante concreta.</p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-13681" target="_blank" rel="noopener" class="ve-link">Ver figuras oficiales en el BOE</a></div><div class="ve-card"><h3>Proceso de trabajo del instalador</h3><div class="ve-steps"><div class="ve-step"><b>01</b><div><b>Inspección y documentación</b><p class="ve-soft">Visita, acometida, esquema, plaza, recorrido, potencia disponible y memoria o proyecto según ITC-BT-04.</p></div></div><div class="ve-step"><b>02</b><div><b>Diseño y selección</b><p class="ve-soft">Circuito, canalización, protección, tierra, cargador compatible y previsión de cargas.</p></div></div><div class="ve-step"><b>03</b><div><b>Montaje y comprobaciones</b><p class="ve-soft">Ejecución sin tensión por empresa instaladora habilitada según documentación y fabricante; ensayos reglamentarios antes de puesta en servicio.</p></div></div><div class="ve-step"><b>04</b><div><b>Entrega</b><p class="ve-soft">Documentación aplicable, configuración de potencia, funcionamiento y explicación al usuario.</p></div></div></div></div></div>
+<div class="ve-card" style="margin-top:14px"><h3>Lista de revisión técnica</h3><p class="ve-soft">Marca lo revisado; no equivale a certificar la instalación.</p><label class="ve-check"><input type="checkbox" class="jfve-review"> Esquema y documentación técnica correctos.</label><label class="ve-check"><input type="checkbox" class="jfve-review"> Protección diferencial individual de hasta 30 mA; tipo y protección DC coordinados con el SAVE y sus instrucciones.</label><label class="ve-check"><input type="checkbox" class="jfve-review"> Protección de sobreintensidades omnipolar, curva C y coordinación con ITC-BT-22.</label><label class="ve-check"><input type="checkbox" class="jfve-review"> Sobretensiones temporales y transitorias según §6.4; tierra y conductor de protección.</label><label class="ve-check"><input type="checkbox" class="jfve-review"> Protección mecánica, ambiente, IP/IK, trazado y sección comprobados.</label><label class="ve-check"><input type="checkbox" class="jfve-review"> Pruebas reglamentarias, verificación del SAVE y documentación de puesta en servicio.</label><p id="jfve-avance" role="status" class="ve-soft">0 de 6 comprobaciones marcadas.</p><p class="ve-soft">Fuente: ITC-BT-52, apartados 3, 5 y 6. El rearme no se presupone obligatorio por elegir esquema 2; verificar el supuesto específico. Consultar también ITC-BT-04, 05, 19, 22, 23, 24 y 25 según corresponda.</p></div></div>
+<div class="seccion-bloque ve-section" id="jfve-carga"><h2>Simulador de recarga y excedentes</h2><div class="ve-grid"><div class="ve-card"><h3>Vehículo y suministro</h3><label for="jfve-bat">Batería útil (kWh)</label><input id="jfve-bat" type="number" min="1" max="300" value="60"><label for="jfve-ini">Carga inicial (%)</label><input id="jfve-ini" type="number" min="0" max="100" value="20"><label for="jfve-fin">Carga final (%)</label><input id="jfve-fin" type="number" min="0" max="100" value="80"><label for="jfve-auto">Máximo AC del vehículo (kW)</label><input id="jfve-auto" type="number" min="0.1" max="50" step=".1" value="11"><label for="jfve-contrato">Potencia disponible total (kW)</label><input id="jfve-contrato" type="number" min="0" max="100" step=".1" value="5.75"><label for="jfve-casa">Consumo simultáneo de la vivienda (kW)</label><input id="jfve-casa" type="number" min="0" max="100" step=".1" value="1.5"><label for="jfve-solar">Excedente solar neto disponible (kW)</label><input id="jfve-solar" type="number" min="0" max="100" step=".1" value="0"><label for="jfve-ef">Rendimiento de carga (%)</label><input id="jfve-ef" type="number" min="50" max="100" value="90"><label for="jfve-tarifa">Precio de energía de red (€/kWh)</label><input id="jfve-tarifa" type="number" min="0" max="5" step=".01" value=".20"><label for="jfve-sesiones">Recargas iguales al mes</label><input id="jfve-sesiones" type="number" min="0" max="100" value="8"><button type="button" id="jfve-simular">Simular recarga</button></div><div class="ve-card"><h3>Estimación</h3><div class="ve-metrics"><div>Potencia útil AC<strong id="jfve-p">—</strong></div><div>Tiempo<strong id="jfve-h">—</strong></div><div>Energía AC<strong id="jfve-kwh">—</strong></div><div>Coste red/sesión<strong id="jfve-eur">—</strong></div><div>Coste red/mes<strong id="jfve-mes">—</strong></div></div><p role="status" id="jfve-cargastatus" class="ve-soft"></p><p class="ve-warning">Modelo de potencia constante. El balanceo real depende del equipo, fases, medida y corriente mínima admitida. No configura ni controla ningún cargador. El coste excluye términos fijos y coste de oportunidad solar; los valores iniciales son ejemplos editables.</p></div></div></div>
+<div class="seccion-bloque ve-section" id="jfve-compra"><h2>Wallbox, materiales y presupuesto</h2><div class="ve-grid"><div class="ve-card"><h3>Seleccionar equipo</h3><label for="jfve-marca">Marca</label><select id="jfve-marca"><option>Sin preferencia</option><option>Wallbox</option><option>Schneider Electric</option><option>ABB</option><option>Circontrol</option><option>V2C</option><option>Huawei</option><option>Ingeteam</option><option>Otra</option></select><label for="jfve-modelo">Modelo / referencia exacta (si se conoce)</label><input id="jfve-modelo" maxlength="100" placeholder="Referencia del fabricante"><button type="button" id="jfve-buscar">Abrir comparador de proveedores</button><p class="ve-soft">Enlaces de búsqueda gratuitos; precios no verificados automáticamente.</p></div><div class="ve-card"><h3>Partidas a revisar</h3><ul class="ve-list"><li>Estación de recarga y accesorios.</li><li>Cableado, canalización y soportes.</li><li>Cuadro, protecciones y sistema de tierra.</li><li>Medida y balanceo si procede.</li><li>Mano de obra, desplazamiento y pruebas.</li></ul><button type="button" id="jfve-presu">Preparar con Elena</button><p class="ve-soft">Transfiere los datos al presupuesto existente sin inventar precios ni reemplazar sus partidas hasta que tú lo decidas.</p><button type="button" id="jfve-informe">Imprimir estudio preliminar / PDF</button></div></div></div>
+<div class="seccion-bloque ve-section" id="jfve-test"><h2>Test técnico ITC-BT-52</h2><div class="ve-card"><p>1. ¿En qué esquema se comparte el contador de la vivienda con la estación?</p><select id="jfve-q1"><option value="">Elige respuesta</option><option value="0">Esquema 1</option><option value="1">Esquema 2</option><option value="0">Esquema 3</option></select><p>2. ¿Cuál es la caída máxima general en el circuito de recarga (§5.3)?</p><select id="jfve-q2"><option value="">Elige respuesta</option><option value="0">1,5 %</option><option value="0">0,5 %</option><option value="1">5 %</option></select><p>3. ¿Basta comprobar caída de tensión para aprobar la sección?</p><select id="jfve-q3"><option value="">Elige respuesta</option><option value="0">Sí</option><option value="1">No, también intensidad admisible, cortocircuito y otras condiciones</option></select><button type="button" id="jfve-corregir">Corregir test</button><p id="jfve-nota" role="status" class="ve-soft"></p></div></div>
+</section>
 
             <!-- ==================== VISTA SOLAR FOTOVOLTAICA ==================== -->
             <section id="vista-solar" class="vista-section oculto">
@@ -2316,6 +2241,31 @@
     };
     $('jfpto-wa').onclick=()=>{const d=compute();if(d.valid&&$('jfpto-confirmar').checked)window.open('https://wa.me/?text='+encodeURIComponent(lines(d).join('\n')),'_blank','noopener,noreferrer');};
     render();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), root=$('vista-ve');
+if(!root)return;
+const fmt=(n,d=2)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d});
+const val=id=>{const e=$(id);return e.value.trim()===''?NaN:Number(e.value)};
+const set=(id,t)=>{$(id).textContent=t};
+const range=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+const spec=()=>{const p=val('ve-potencia'),three=p>10;return {p,three,v:three?400:230,i:p*1000/(three?Math.sqrt(3)*400:230)}};
+function elec(){const s=spec(),l=val('ve-longitud'),a=val('jfve-seccion'),r=val('jfve-rho'),lim=val('jfve-lim');if(!range(l,1,1000)||!range(a,2.5,95)||!range(r,.015,.04)||!range(lim,.1,5)){['jfve-i','jfve-dv','jfve-perd'].forEach(k=>set(k,'—'));set('jfve-resultado','Revisa los datos de la línea.');return false}const resistance=r*l/a,dv=(s.three?Math.sqrt(3):2)*s.i*resistance,percent=100*dv/s.v,loss=(s.three?3:2)*s.i*s.i*resistance;set('jfve-i',fmt(s.i,1)+' A');set('jfve-dv',fmt(percent)+' %');set('jfve-perd',fmt(loss,0)+' W');set('jfve-resultado',fmt(dv)+' V de caída estimada. '+(percent>5?'Supera el límite general del 5 %. Replantear el diseño.':percent>lim?'Supera el objetivo introducido.':'Dentro del objetivo introducido únicamente por caída de tensión.')+' No implica conformidad de la sección.');return true}
+const schemes={'1':[['Red / contador común','Troncal colectiva','Derivación + protecciones','SAVE'],'El esquema 1 dispone de una alimentación troncal común. Revisar medida secundaria, protección de línea y previsión de carga colectiva.'],'2':[['Red / contador vivienda','Derivación de recarga','Protecciones VE','SAVE'],'Contador común a vivienda y recarga. Verificar de forma específica el fusible, las derivaciones y la coordinación con la instalación existente.'],'3':[['Red / centralización','Contador exclusivo VE','Protecciones VE','SAVE'],'Cada estación se alimenta mediante su contador individual; confirmar variante 3a o 3b.'],'4a':[['Contador individual','Cuadro de mando','Circuito adicional VE','SAVE'],'Circuito adicional individual; en vivienda unifamiliar se identifica como C13. El circuito debe comprobarse según la ITC-BT-52.'],'4b':[['Suministro garaje','Cuadro servicios comunes','Circuitos de recarga','SAVE'],'La recarga se integra en la instalación de servicios generales del garaje.']};
+function diagram(){const d=schemes[$('jfve-tipo').value];$('jfve-diagrama').replaceChildren();d[0].forEach((t,i)=>{if(i){const arrow=document.createElement('span');arrow.className='ve-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');$('jfve-diagrama').append(arrow)}const node=document.createElement('span');node.className='ve-node';node.textContent=t;$('jfve-diagrama').append(node)});set('jfve-explica',d[1])}
+function charging(){const b=val('jfve-bat'),start=val('jfve-ini'),end=val('jfve-fin'),car=val('jfve-auto'),contract=val('jfve-contrato'),house=val('jfve-casa'),solar=val('jfve-solar'),eff=val('jfve-ef'),tariff=val('jfve-tarifa'),sessions=val('jfve-sesiones');const clear=msg=>{['jfve-p','jfve-h','jfve-kwh','jfve-eur','jfve-mes'].forEach(k=>set(k,'—'));set('jfve-cargastatus',msg);return false};if(!range(b,1,300)||!range(start,0,100)||!range(end,start,100)||!range(car,.1,50)||!range(contract,0,100)||!range(house,0,100)||!range(solar,0,100)||!range(eff,50,100)||!range(tariff,0,5)||!range(sessions,0,100))return clear('Revisa los valores. La carga final debe ser igual o mayor a la inicial.');const net=Math.max(0,contract-house),p=Math.min(spec().p,car,net+solar),energy=b*(end-start)/100/(eff/100);if(p<=0&&energy>0)return clear('No hay potencia disponible para recargar.');const hours=energy===0?0:energy/p,gridEnergy=Math.max(0,p-Math.min(solar,p))*hours,cost=gridEnergy*tariff;set('jfve-p',fmt(p)+' kW');set('jfve-h',fmt(hours)+' h');set('jfve-kwh',fmt(energy)+' kWh');set('jfve-eur',fmt(cost)+' €');set('jfve-mes',fmt(cost*sessions)+' €');set('jfve-cargastatus','Energía de red estimada: '+fmt(gridEnergy)+' kWh. '+(p<spec().p?'Potencia limitada por vehículo o suministro.':'Potencia nominal disponible en el modelo.')+' Balanceo por fase y mínimos de corriente no simulados.');return true}
+function product(){return ['Cargador vehículo eléctrico',$('jfve-marca').value==='Sin preferencia'?'':$('jfve-marca').value,$('jfve-modelo').value.trim(),fmt(spec().p,2)+' kW'].filter(Boolean).join(' ')}
+function navigate(){abrirModuloDirecto('vista-precios')}
+$('jfve-calcular').onclick=elec;$('jfve-tipo').onchange=diagram;$('jfve-simular').onclick=charging;$('jfve-buscar').onclick=()=>{navigate();$('jfpre-producto').value=product();$('jfpre-producto').focus()};
+$('jfve-presu').onclick=()=>{if(!elec())return;const desc=$('jfpto-descripcion');if(desc.value.trim()&&!confirm('¿Sustituir la descripción actual? Las partidas existentes no se borran.'))return;navigate();desc.value='Preparar presupuesto para instalar '+product()+' en Alicante, esquema '+$('jfve-tipo').value+', recorrido estimado '+val('ve-longitud')+' m de línea. La sección de '+val('jfve-seccion')+' mm² solo se está estudiando; verificar cálculo completo y requisitos del fabricante. Incluir equipo, materiales, protecciones, canalización, balanceo si procede, pruebas, mano de obra, desplazamiento y margen. Precios confirmados del catálogo; dejar pendientes los demás.';desc.dispatchEvent(new Event('input',{bubbles:true}));desc.focus();$('jfpto-panel').scrollIntoView({block:'start'})};
+root.querySelectorAll('[data-ve-go]').forEach(b=>b.onclick=()=>$(b.dataset.veGo).scrollIntoView({behavior:'smooth',block:'start'}));
+root.querySelectorAll('.jfve-review').forEach(c=>c.onchange=()=>set('jfve-avance',root.querySelectorAll('.jfve-review:checked').length+' de 6 comprobaciones marcadas. No es una certificación.'));
+$('jfve-corregir').onclick=()=>{const a=['jfve-q1','jfve-q2','jfve-q3'].map(k=>$(k).value);set('jfve-nota',a.includes('')?'Responde las tres preguntas primero.':a.filter(v=>v==='1').length+'/3. Soluciones: esquema 2; 5 % (§5.3); no basta la caída de tensión.')};
+$('jfve-informe').onclick=()=>{if(!elec()||!charging())return;const w=window.open('','_blank');if(!w){set('jfve-resultado','Permite abrir ventanas emergentes para imprimir el informe.');return}const d=w.document;d.title='J.F · Estudio preliminar VE';const h=d.createElement('h1');h.textContent='J.F Clima & Electricidad — Estudio preliminar VE';d.body.append(h);const pre=d.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:15px/1.6 system-ui';pre.textContent=[new Date().toLocaleDateString('es-ES'),product(),'Esquema '+$('jfve-tipo').value,schemes[$('jfve-tipo').value][1],'Longitud: '+val('ve-longitud')+' m; sección estudiada: '+val('jfve-seccion')+' mm²; resistividad: '+val('jfve-rho'),'Intensidad: '+$('jfve-i').textContent,'Caída: '+$('jfve-dv').textContent,$('jfve-resultado').textContent,'Recarga: '+$('jfve-h').textContent+'; '+$('jfve-kwh').textContent+'; '+$('jfve-eur').textContent+' por sesión estimada.','Revisión: '+$('jfve-avance').textContent,'ESTUDIO ORIENTATIVO. No sustituye proyecto, memoria, ensayos ni certificado.','Fuente: https://www.boe.es/buscar/act.php?id=BOE-A-2014-13681'].join('\n\n');d.body.append(pre);const button=d.createElement('button');button.textContent='Imprimir / Guardar PDF';button.onclick=()=>w.print();d.body.append(button);};
+['ve-potencia','ve-longitud','jfve-seccion','jfve-rho','jfve-lim'].forEach(k=>$(k).addEventListener('change',()=>{elec();if(k==='ve-potencia')charging()}));['jfve-bat','jfve-ini','jfve-fin','jfve-auto','jfve-contrato','jfve-casa','jfve-solar','jfve-ef','jfve-tarifa','jfve-sesiones'].forEach(k=>$(k).addEventListener('change',charging));elec();diagram();charging();
 })();
 </script>
 </body>
