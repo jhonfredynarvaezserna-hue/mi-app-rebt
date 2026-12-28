@@ -9,6 +9,7 @@
   "dependencies": {
     "@capacitor/android": "^8.5.2",
     "@capacitor/core": "^8.5.2",
+    "@google/genai": "^3.12.0",
     "@google/generative-ai": "^0.24.1",
     "express": "^4.22.3"
   },

@@ -1,3 +1,4 @@
+
 {
   "version": 2,
   "cleanUrls": true,
@@ -13,6 +14,10 @@
     {
       "source": "/api/generar-knx",
       "destination": "/api/generar-knx.js"
+    },
+    {
+      "source": "/api/precios",
+      "destination": "/api/precios.js"
     }
   ]
 }
