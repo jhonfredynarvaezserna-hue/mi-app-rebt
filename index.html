@@ -775,7 +775,7 @@
                 <div class="seccion-bloque">
                     <h3 style="color: var(--azul-brillante); margin-top: 0;">🛡️ Cuadro General de Mando y Protección (CGMP) y Manual de Verificación</h3>
                     <p style="color: #94a3b8; font-size: 0.9rem;">Guía técnica avanzada y reglamentaria de los dispositivos de protección y magnetotérmicos instalados en el CGMP según la ITC-BT-17 e ITC-BT-25.</p>
-                    <h3 style="color: var(--azul-brillante); margin-top: 25px;">1. Orden de Elementos en el CGMP (ITC-BT-17)</h3>
+                    <h3 style="color: var(--azul-brillante); margin-top: 25px;">1. Elementos del CGMP (ITC-BT-17)</h3>
                     <p style="color: #94a3b8; font-size: 0.9rem;">Elementos principales; su disposición y conexionado dependen del esquema y de los equipos seleccionados.</p>
                     <ul>
                         <li><strong>IGT / Bornas de Entrada o ICP:</strong> Punto de llegada de la Derivación Individual procedente del contador. En contadores digitales modernos, el ICP está integrado de forma telemática.</li>
@@ -986,12 +986,303 @@
                     </div></details>
                     <table class="tabla-normativa" style="margin-top: 12px;">
                         <tr><th>Función</th><td>Protección de equipos electrónicos y red interior</td></tr>
-                        <tr><th>Sobretensiones Transitorias</th><td>Desvían picos de tensión atmosférica (rayos) a tierra mediante varistores.</td></tr>
-                        <tr><th>Sobretensiones Permanentes</th><td>Cortan el suministro general ante aumentos sostenidos de tensión (&gt;275V).</td></tr>
-                        <tr><th>Normativa REBT</th><td>Obligatorio en CGMP según ITC-BT-17.</td></tr>
+                        <tr><th>Sobretensiones Transitorias</th><td>Limitan sobretensiones transitorias y derivan corrientes de impulso según su tecnología y esquema.</td></tr>
+                        <tr><th>Sobretensiones Permanentes</th><td>Detectan sobretensión sostenida; umbral, tiempo y modo de actuación dependen del dispositivo y requisitos aplicables.</td></tr>
+                        <tr><th>Normativa REBT</th><td>Según ITC-BT-17 y BT-23, cuando proceda según las condiciones de la instalación.</td></tr>
                     </table>
                 </div>
-            </section>
+            
+<style>
+#jfiv-centro .iv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#jfiv-centro .iv-card{background:#15232f;border:1px solid #344d61;border-radius:10px;padding:14px}
+#jfiv-centro .iv-card h4{margin:0 0 8px;color:#79d3df}
+#jfiv-centro .iv-card p{margin:6px 0;line-height:1.55}
+#jfiv-centro .iv-scroll{overflow-x:auto;margin:12px 0}
+#jfiv-centro .iv-scroll table{min-width:620px}
+#jfiv-centro .iv-scroll input,#jfiv-centro .iv-scroll select{width:100%;min-width:80px}
+#jfiv-centro .iv-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#jfiv-centro .iv-note{color:#a7bacb;font-size:.86rem;line-height:1.6}
+#jfiv-centro .iv-warn{background:#332a19;border-left:3px solid #fbbf24;padding:12px;border-radius:5px;color:#ffdf91;line-height:1.5}
+#jfiv-centro .iv-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:12px 0}
+#jfiv-centro .iv-metrics div{background:#1b3444;border:1px solid #356075;border-radius:8px;padding:12px}
+#jfiv-centro .iv-metrics strong{display:block;color:#a6eee2;font-size:1.2rem}
+#jfiv-centro .iv-flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:12px 0}
+#jfiv-centro .iv-node{border:1px solid #42667d;background:#1a3040;padding:12px;border-radius:8px;min-width:110px;text-align:center;flex:1}
+#jfiv-centro .iv-on{background:#164632!important;border-color:#65d8a1!important;color:#d4ffeb}
+#jfiv-centro .iv-trip{background:#5b2929!important;border-color:#fa8989!important;color:#ffe3e3}
+#jfiv-centro .iv-off{background:#202b35;color:#a7bacb}
+#jfiv-centro .iv-check{display:block;padding:9px 0;border-bottom:1px solid #304554}
+#jfiv-centro .iv-check input{width:auto;margin-right:8px}
+#jfiv-centro a{color:#86d3e2}
+</style>
+<div id="jfiv-centro">
+<div class="seccion-bloque" style="border-top:3px solid #28b6b0">
+<h2>Centro técnico de vivienda · ITC-BT-25</h2>
+<p>Desde la previsión de cargas hasta la lista de materiales. Herramienta de estudio y predimensionado, no sustituye el proyecto o memoria técnica ni la verificación de una empresa instaladora habilitada.</p>
+<div class="iv-grid">
+<div class="iv-card"><h4>Electrificación básica</h4><p><strong>5.750 W · 25 A</strong> a 230 V como previsión mínima de obra nueva.</p><p>C1 a C5 cubren los usos habituales. Potencia prevista y contratada no son lo mismo.</p></div>
+<div class="iv-card"><h4>Electrificación elevada</h4><p><strong>9.200 W · 40 A</strong> a 230 V como previsión mínima de obra nueva.</p><p>Según superficie útil superior a 160 m², previsión de más circuitos, calefacción, aire acondicionado, automatización o recarga en vivienda unifamiliar; no significa instalar C6 a C13 siempre.</p></div>
+<div class="iv-card"><h4>Protección y cálculo</h4><p>El IGA se dimensiona conforme a la capacidad de la instalación; corte omnipolar y poder de corte suficiente (mínimo 4,5 kA para IGA). Diferenciales de hasta 30 mA para los circuitos y calibre asignado al menos igual al del IGA.</p></div>
+</div>
+<h3>Tabla de referencia de los circuitos</h3>
+<div class="iv-scroll"><table class="tabla-normativa"><thead><tr><th>Circuito</th><th>Uso</th><th>PIA (A)</th><th>Cobre mínimo (mm²)</th><th>Tubo exterior (mm)</th><th>Puntos máximos orientados por tabla 1</th><th>Cuándo añadir</th></tr></thead><tbody id="jfiv-tabla"></tbody></table></div>
+<p class="iv-note">Secciones de tabla 1 para las condiciones indicadas en la ITC-BT-25; otros métodos, agrupamiento, temperatura, intensidad admisible, cortocircuito y caída de tensión pueden exigir más sección o diámetro. Para C4 común (20 A) las tomas de 16 A requieren protección individual de 16 A según la nota de tabla 1; alternativa: tres circuitos independientes de 16 A, sin que ese desdoblamiento por sí solo obligue a electrificación elevada ni a un diferencial adicional. C13: verificar ITC-BT-52 con el módulo de recarga.</p>
+<h3>Puntos mínimos según estancia (tabla 2)</h3>
+<div class="iv-scroll"><table class="tabla-normativa"><thead><tr><th>Estancia</th><th>Alumbrado C1</th><th>Tomas y otros circuitos</th></tr></thead><tbody>
+<tr><td>Acceso y vestíbulo</td><td>Timbre en acceso; un punto de luz en vestíbulo</td><td>1 C2 en vestíbulo</td></tr>
+<tr><td>Salón / dormitorio</td><td>1 hasta 10 m², 2 si supera 10 m²</td><td>C2: mínimo 3 o una por cada 6 m² redondeando hacia arriba si es mayor. C8/C9 si se prevén.</td></tr>
+<tr><td>Baño</td><td>1</td><td>1 C5; ubicación conforme a ITC-BT-27; calefacción cuando proceda.</td></tr>
+<tr><td>Pasillo</td><td>1 por cada 5 m, redondeando hacia arriba; mando en cada acceso</td><td>1 C2 hasta 5 m, 2 si supera 5 m.</td></tr>
+<tr><td>Cocina</td><td>1 hasta 10 m², 2 si supera 10 m²</td><td>2 C2 (frigorífico/extractor), 1 C3, 3 C4 y 3 C5 en zona de trabajo. C10 para secadora si procede.</td></tr>
+<tr><td>Terraza / vestidor</td><td>1 hasta 10 m², 2 si supera 10 m²</td><td>Revisar usos previstos.</td></tr>
+<tr><td>Garaje unifamiliar</td><td>1 hasta 10 m², 2 si supera 10 m²</td><td>1 C2 hasta 10 m², 2 si supera 10 m². C13 si corresponde.</td></tr>
+</tbody></table></div>
+<p class="iv-note">Prever mandos por punto de luz salvo pasillos y otras prescripciones específicas. Una base múltiple de TV cuenta como una a efectos de tabla 1. Tomas C5 de encimera fuera de las zonas de 0,5 m de fregadero y cocina. Las tomas de calefacción y aire deben verificarse adicionalmente según previsión y tabla 2.</p>
+</div>
+<div class="seccion-bloque" id="jfiv-simulador" style="border-top:3px solid #25a5b6">
+<h2>Simulador de instalación de vivienda</h2>
+<p>Ejemplo inicial editable. Registra cada estancia, las ampliaciones de tomas y los equipos previstos. El cálculo devuelve cantidades preliminares, no dimensiona la instalación automáticamente para ejecución.</p>
+<div class="calc-grid">
+<div class="calc-field"><label for="jfiv-superficie">Superficie útil total (m²)</label><input id="jfiv-superficie" type="number" min="1" max="2000" step="0.1" value="85"></div>
+<div class="calc-field"><label for="jfiv-c4modo">Lavadora, lavavajillas y termo</label><select id="jfiv-c4modo"><option value="comun">C4 común 20 A</option><option value="separado">Tres circuitos independientes de 16 A</option></select></div>
+<div class="calc-field"><label for="jfiv-extra1">Puntos de luz adicionales</label><input id="jfiv-extra1" type="number" min="0" max="300" step="1" value="0"></div>
+<div class="calc-field"><label for="jfiv-extra2">Tomas generales adicionales C2</label><input id="jfiv-extra2" type="number" min="0" max="300" step="1" value="0"></div>
+<div class="calc-field"><label for="jfiv-extra5">Tomas adicionales cocina/baño C5</label><input id="jfiv-extra5" type="number" min="0" max="300" step="1" value="0"></div>
+<div class="calc-field"><label for="jfiv-prevision">Mayor previsión de carga (opcional, W)</label><input id="jfiv-prevision" type="number" min="0" max="50000" step="100" value="0"></div>
+</div>
+<div class="iv-grid" style="margin-top:12px">
+<label class="iv-check"><input id="jfiv-heat" type="checkbox">Calefacción eléctrica C8</label>
+<label class="iv-check"><input id="jfiv-ac" type="checkbox">Aire acondicionado C9</label>
+<label class="iv-check"><input id="jfiv-dryer" type="checkbox">Secadora independiente C10</label>
+<label class="iv-check"><input id="jfiv-knx" type="checkbox">Domótica / KNX C11</label>
+<label class="iv-check"><input id="jfiv-ve" type="checkbox">Recarga en vivienda unifamiliar C13</label>
+<label class="iv-check"><input id="jfiv-elevada" type="checkbox">Previsión superior a básica por otras cargas</label>
+</div>
+<div class="iv-scroll"><table class="tabla-normativa"><thead><tr><th>Estancia</th><th>Superficie (m²) o longitud (m) en pasillo</th><th></th></tr></thead><tbody id="jfiv-estancias"></tbody></table></div>
+<div class="iv-actions"><button type="button" id="jfiv-add-room">+ Añadir estancia</button><button type="button" id="jfiv-calc" style="background:#087d70">Calcular vivienda</button></div>
+<p id="jfiv-status" role="status" aria-live="polite"></p>
+<div id="jfiv-resultado" hidden>
+<div class="iv-metrics" id="jfiv-metricas"></div>
+<p id="jfiv-razones" class="iv-note"></p>
+<p id="jfiv-cargas" class="iv-note"></p>
+<h3>Distribución funcional del cuadro</h3>
+<div class="iv-flow" id="jfiv-flujo"></div>
+<p class="iv-note">Diagrama funcional, no bornes de conexionado. El PE se mantiene independiente de las protecciones de corte; cada grupo diferencial requiere gestión correcta de sus conductores activos y neutro. El SPD se determina por la instalación; el C13 se estudia aparte.</p>
+<h3>Circuitos y caída de tensión</h3>
+<p>Introduce para cada circuito su longitud de recorrido hasta el punto más desfavorable (un solo sentido) y la sección a comprobar. Estimación monofásica resistiva para cobre, a 230 V: ΔU ≈ 2 × ρ × L × I / S, con ρ = 0,0225 Ω·mm²/m de ejemplo en caliente e I igual al calibre del PIA. No incluye reactancia, impedancias de red ni condiciones térmicas reales. El límite de referencia de vivienda es 3 % en la instalación interior, con las condiciones del REBT. La estimación no valida intensidad admisible ni cortocircuito.</p>
+<div class="iv-scroll"><table class="tabla-normativa"><thead><tr><th>Circuito</th><th>PIA</th><th>Sección mínima / tubo</th><th>Longitud (m)</th><th>Sección a comprobar (mm²)</th><th>Caída estimada</th></tr></thead><tbody id="jfiv-circuitos"></tbody></table></div>
+<h3>Materiales preliminares para Elena</h3>
+<p class="iv-note">Las longitudes del punto más alejado no equivalen a los metros totales de cable ni de tubo; por ello no se inventan cantidades de canalización. Confirma los recorridos y el cuadro, y añade el material que falte al presupuesto.</p>
+<ul id="jfiv-materiales"></ul>
+<button type="button" id="jfiv-presupuesto" style="background:#047857">Añadir partidas al presupuesto de Elena</button>
+<p id="jfiv-send-status" role="status"></p>
+</div>
+</div>
+<div class="seccion-bloque" style="border-top:3px solid #f7ab4b">
+<h2>Normativa complementaria explicada</h2>
+<div class="iv-grid">
+<div class="iv-card"><h4>ITC-BT-17 · Cuadro general</h4><p>Cuadro próximo a la entrada y no en dormitorio o baño; altura habitual reglamentaria de 1,4 a 2 m en vivienda. Selección de IGA, PIAs, diferenciales y envolvente adecuada. Diferenciar IGA e ICP.</p></div>
+<div class="iv-card"><h4>ITC-BT-18 y 26 · Puesta a tierra</h4><p>En el esquema TT habitual, masas y conductores de protección se conectan al sistema de tierra de la instalación. Comprueba continuidad, resistencia e idoneidad de la protección; no confundir neutro y PE.</p><p>El criterio de contactos indirectos combina resistencia de tierra y corriente de actuación de la protección, teniendo en cuenta la tensión de contacto admitida.</p></div>
+<div class="iv-card"><h4>ITC-BT-19, 20 y 21 · Conductores y tubos</h4><p>La sección de tabla 1 es un mínimo; comprueba corriente admisible por método, temperatura, agrupamiento, caída y cortocircuito. El tubo depende del número, diámetro exterior de los conductores y método de instalación. Reserva, accesibilidad y radios de curvatura según el sistema.</p><p>Identificación: PE verde/amarillo, neutro azul, fases con los colores previstos en el REBT.</p></div>
+<div class="iv-card"><h4>ITC-BT-22 · Sobreintensidades</h4><p>Protección de sobrecarga y cortocircuito; verificar relación entre corriente de diseño, calibre e intensidad admisible del conductor, y poder de corte frente al cortocircuito previsto. La curva se elige por cargas y condiciones, no es siempre C.</p></div>
+<div class="iv-card"><h4>ITC-BT-23 · Sobretensiones</h4><p>Valorar situación natural o controlada: en alimentación por línea aérea se requiere protección atmosférica según la instrucción; en otros casos depende del riesgo y las condiciones. La ITC-BT-23 trata principalmente las sobretensiones transitorias. Las permanentes son un fenómeno diferente, con selección según requisitos aplicables y equipos.</p><p>Comprobar tipo, nivel de protección, coordinación y esquema de tierra.</p></div>
+<div class="iv-card"><h4>ITC-BT-24 · Contactos eléctricos</h4><p>Protección básica (aislamiento y barreras) y protección frente a defectos (tierra, desconexión automática, otras medidas permitidas). El diferencial de 30 mA no sustituye el conductor de protección ni el resto de medidas.</p></div>
+<div class="iv-card"><h4>ITC-BT-27 · Baño y ducha</h4><p>La norma divide la zona en volúmenes 0, 1, 2 y 3; la geometría cambia si la ducha no tiene plato, el rociador es móvil o existen paredes. El volumen 0 incluye el interior de la bañera o ducha; requiere material específico, con IPX7 como referencia y sin mecanismos ordinarios. Los demás volúmenes tienen restricciones de equipos, canalización, protección y grados IP.</p><p>No se debe situar una toma por simple distancia al agua sin comprobar el volumen exacto, la equipotencialidad y la tabla y figuras oficiales.</p></div>
+<div class="iv-card"><h4>ITC-BT-05 · Verificación e inspección</h4><p>Antes de puesta en servicio la empresa instaladora verifica la instalación. La inspección por organismo de control corresponde a los casos reglamentarios. Las comprobaciones deben seguir el procedimiento y las normas de aplicación; una lista sin mediciones no acredita conformidad.</p></div>
+<div class="iv-card"><h4>ITC-BT-04 · Documentación</h4><p>Determinar si corresponde proyecto o memoria técnica y certificado de instalación. Incluir esquema, recorrido, características, cálculos, mediciones y material real. Consulta los trámites de Industria de la Comunitat Valenciana.</p></div>
+<div class="iv-card"><h4>ITC-BT-51 y 52 · KNX y recarga</h4><p>Separación, alimentación y requisitos de seguridad de automatización. La recarga necesita su diseño particular, protección diferencial, coordinación de corriente continua y esquema de alimentación. Utiliza los módulos de domótica y recarga ya disponibles.</p></div>
+</div>
+<details class="jfi-schema"><summary>Volúmenes en baño: ejemplo con bañera y sin obstáculos</summary>
+<div class="iv-flow">
+<div class="iv-node">V0 · Interior de bañera<br>IPX7</div>
+<div class="iv-node">V1 · Proyección de bañera<br>hasta 2,25 m de altura<br>IPX4 usual</div>
+<div class="iv-node">V2 · franja exterior de 0,60 m<br>IPX4 usual</div>
+<div class="iv-node">V3 · franja siguiente de 2,40 m<br>protección según condiciones</div>
+</div>
+<p class="iv-note">Es una descripción de referencia, no un plano acotado universal. La norma contempla geometrías de ducha sin plato, zonas por encima de 2,25 m, condiciones IPX2/IPX5 y equipos específicos permitidos. En los volúmenes 0, 1 y 2 no se instalan mecanismos ordinarios, con excepciones concretas de MBTS y otros equipos previstos en la tabla. V3 requiere verificar medidas de protección antes de instalar tomas. Consulta figuras y tabla de ITC-BT-27, no deduzcas una ubicación segura de este resumen.</p></details>
+<p class="iv-note"><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099" target="_blank" rel="noopener noreferrer">REBT consolidado oficial (BOE)</a> · referencia consultada: actualización publicada 03/09/2025. Comprueba modificaciones, guías, normas y condiciones particulares antes de ejecutar.</p>
+</div>
+<div class="seccion-bloque" id="jfiv-taller" style="border-top:3px solid #26b693">
+<h2>Taller de pruebas virtual · cuadro de vivienda</h2>
+<p>Simulación de lógica de maniobra, inspirada en los bancos de formación. No conecta a equipos reales ni simula tiempos, corrientes o selectividad de protecciones reales.</p>
+<div class="iv-flow" id="jfiv-lab-flow"></div>
+<div class="iv-actions">
+<button type="button" id="jfiv-iga">Conectar IGA</button><button type="button" id="jfiv-id">Conectar diferencial</button>
+<button type="button" id="jfiv-pia1">Conectar C1</button><button type="button" id="jfiv-pia2">Conectar C2</button>
+</div>
+<div class="calc-grid"><div class="calc-field"><label for="jfiv-fallo">Avería a simular en C2</label><select id="jfiv-fallo"><option value="fuga">Fuga a tierra</option><option value="sobrecarga">Sobrecarga</option><option value="corto">Cortocircuito</option></select></div></div>
+<div class="iv-actions"><button type="button" id="jfiv-inyectar" style="background:#993b3b">Simular avería</button><button type="button" id="jfiv-eliminar">Eliminar avería virtual</button><button type="button" id="jfiv-reset">Reiniciar banco</button></div>
+<p id="jfiv-lab-status" class="resultado-caja" role="status"></p>
+<h3>Otros talleres J.F</h3>
+<div class="iv-actions"><button type="button" data-jfiv-go="jflab-motor">Arranque estrella-triángulo</button><button type="button" data-jfiv-go="vista-solar">Fotovoltaica y strings</button><button type="button" data-jfiv-go="jflab-ve">Recarga de vehículo eléctrico</button></div>
+</div>
+<div class="seccion-bloque">
+<h2>Lista de comprobaciones antes de puesta en servicio</h2>
+<p class="iv-note">Marca únicamente cuando se haya efectuado la comprobación correspondiente y documentado el resultado. Esta lista de estudio no es un certificado.</p>
+<div id="jfiv-checklist">
+<label class="iv-check"><input type="checkbox">Inspección visual, documentación, identificación, envolventes y dispositivos.</label>
+<label class="iv-check"><input type="checkbox">Continuidad de protección y equipotencialidad.</label>
+<label class="iv-check"><input type="checkbox">Resistencia de aislamiento con procedimiento apropiado y equipos protegidos.</label>
+<label class="iv-check"><input type="checkbox">Toma de tierra y protección por desconexión automática.</label>
+<label class="iv-check"><input type="checkbox">Comprobación de diferenciales con instrumento adecuado y registro de resultados.</label>
+<label class="iv-check"><input type="checkbox">Polaridad, secuencia de fases si procede y pruebas funcionales.</label>
+<label class="iv-check"><input type="checkbox">Cálculos de intensidad admisible, caída de tensión y cortocircuito.</label>
+<label class="iv-check"><input type="checkbox">Documentación final, resultados y revisión por personal habilitado.</label>
+</div>
+<p role="status" id="jfiv-check-status">0 de 8 anotaciones; no acredita cumplimiento.</p>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+if(!$('jfiv-centro'))return;
+const E=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const fmt=(n,d=0)=>n.toLocaleString('es-ES',{maximumFractionDigits:d});
+const data=[
+['C1','Iluminación',10,1.5,16,30,'Circuito básico'],
+['C2','Tomas generales, frigorífico y extractor',16,2.5,20,20,'Circuito básico'],
+['C3','Cocina y horno',25,6,25,2,'Circuito básico'],
+['C4','Lavadora, lavavajillas y termo',20,4,20,3,'Común; consultar alternativa'],
+['C5','Baños y tomas auxiliares de cocina',16,2.5,20,6,'Circuito básico'],
+['C6','Iluminación adicional',10,1.5,16,30,'Al superar capacidad C1'],
+['C7','Tomas generales adicionales',16,2.5,20,20,'Al superar capacidad C2 o superficie > 160 m²'],
+['C8','Calefacción eléctrica',25,6,25,null,'Cuando esté prevista'],
+['C9','Aire acondicionado',25,6,25,null,'Cuando esté previsto'],
+['C10','Secadora independiente',16,2.5,20,1,'Si existe'],
+['C11','Automatización',10,1.5,16,null,'Cuando esté prevista'],
+['C12','Adicional de C3, C4 o C5',null,null,null,null,'Según número de tomas y tipo'],
+['C13','Recarga de vehículo eléctrico',null,2.5,20,3,'Calibre y tipo de toma según ITC-BT-52']
+];
+for(const d of data){const tr=E('tr');for(const v of d)tr.append(E('td',v===null?'Según diseño':typeof v==='number'?fmt(v,1):v));$('jfiv-tabla').append(tr)}
+const types=[['vestibulo','Vestíbulo'],['salon','Salón'],['dormitorio','Dormitorio'],['bano','Baño'],['pasillo','Pasillo'],['cocina','Cocina'],['terraza','Terraza / vestidor'],['garaje','Garaje unifamiliar']];
+function invalidate(){ $('jfiv-resultado').hidden=true;$('jfiv-status').textContent='Datos cambiados. Pulsa Calcular vivienda.';last=null; }
+function addRoom(t='dormitorio',v=12){
+ if($('jfiv-estancias').children.length>=40){$('jfiv-status').textContent='Máximo 40 estancias en este simulador.';return;}
+ const tr=E('tr'),sel=E('select');sel.setAttribute('aria-label','Tipo de estancia');
+ for(const [k,label] of types){const o=E('option',label);o.value=k;sel.append(o)}sel.value=t;
+ const area=E('input');area.type='number';area.min='0.1';area.max='1000';area.step='0.1';area.value=v;area.setAttribute('aria-label','Superficie o longitud');
+ const del=E('button','Quitar');del.type='button';del.onclick=()=>{tr.remove();invalidate()};
+ for(const x of [sel,area,del]){const td=E('td');td.append(x);tr.append(td)}
+ tr._inputs={sel,area};sel.onchange=area.oninput=invalidate;$('jfiv-estancias').append(tr);
+}
+let last=null;
+[['vestibulo',5],['salon',20],['dormitorio',12],['dormitorio',10],['bano',5],['pasillo',6],['cocina',10]].forEach(r=>addRoom(...r));
+$('jfiv-add-room').onclick=()=>{addRoom();invalidate()};
+for(const id of ['superficie','c4modo','extra1','extra2','extra5','prevision','heat','ac','dryer','knx','ve','elevada'])$('jfiv-'+id).addEventListener('input',invalidate);
+const get=(id,min,max,integer=false)=>{const e=$(id);const n=Number(e.value);if(!e.value.trim()||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error('Revisa el campo: '+(e.labels?.[0]?.textContent||id));return n};
+const metrics=(values)=>{$('jfiv-metricas').replaceChildren();for(const [v,k] of values){const el=E('div');el.append(E('strong',v),E('span',k));$('jfiv-metricas').append(el)}};
+function calculate(){
+ let area,pre,p1,p2,p5,kitchens=0,rooms=0;
+ try{
+ area=get('jfiv-superficie',1,2000);pre=get('jfiv-prevision',0,50000);
+ p1=get('jfiv-extra1',0,300,true);p2=get('jfiv-extra2',0,300,true);p5=get('jfiv-extra5',0,300,true);
+ for(const tr of $('jfiv-estancias').children){
+  const {sel,area:a}=tr._inputs;const n=Number(a.value);
+  if(!a.value||!Number.isFinite(n)||n<.1||n>1000)throw Error('Revisa la superficie o longitud de cada estancia.');
+  rooms++;
+  switch(sel.value){
+   case 'vestibulo':p1++;p2++;break;
+   case 'salon':case 'dormitorio':p1+=n>10?2:1;p2+=Math.max(3,Math.ceil(n/6));break;
+   case 'bano':p1++;p5++;break;
+   case 'pasillo':p1+=Math.ceil(n/5);p2+=n>5?2:1;break;
+   case 'cocina':p1+=n>10?2:1;p2+=2;p5+=3;kitchens++;break;
+   case 'terraza':p1+=n>10?2:1;break;
+   case 'garaje':p1+=n>10?2:1;p2+=n>10?2:1;break;
+  }
+ }
+ if(!rooms||!kitchens)throw Error('Añade las estancias de la vivienda y al menos una cocina.');
+ }catch(e){invalidate();$('jfiv-status').textContent=e.message;return}
+ const heat=$('jfiv-heat').checked,ac=$('jfiv-ac').checked,dryer=$('jfiv-dryer').checked,knx=$('jfiv-knx').checked,ve=$('jfiv-ve').checked,split=$('jfiv-c4modo').value==='separado';
+ const c1=Math.max(1,Math.ceil(p1/30)),c2=Math.max(area>160?2:1,Math.ceil(p2/20)),c3=Math.max(1,Math.ceil(kitchens/2)),c4=Math.max(1,kitchens),c5=Math.max(1,Math.ceil(p5/6));
+ const reasons=[];
+ if(area>160)reasons.push('superficie útil superior a 160 m²');
+ if(c1>1||c2>1||c3>1||c4>1||c5>1)reasons.push('circuitos adicionales previstos');
+ if(heat)reasons.push('calefacción eléctrica');if(ac)reasons.push('aire acondicionado');if(dryer)reasons.push('secadora independiente');if(knx)reasons.push('automatización');if(ve)reasons.push('recarga unifamiliar');
+ if(pre>5750||$('jfiv-elevada').checked)reasons.push('previsión de carga superior a básica');
+ const elevated=reasons.length>0,base=elevated?9200:5750,power=Math.max(pre,base);
+ const list=[];
+ function one(ix,name,sub){const d=data[ix];list.push({code:name||d[0],name:sub?.[0]||d[1],a:sub?.[1]??d[2],s:sub?.[2]??d[3],tube:sub?.[3]??d[4]})}
+ for(let i=0;i<c1;i++)one(i===0?0:5,i===0?'C1':'C6-'+i);
+ for(let i=0;i<c2;i++)one(i===0?1:6,i===0?'C2':'C7-'+i);
+ for(let i=0;i<c3;i++)one(2,i===0?'C3':'C12-C3-'+i);
+ for(let i=0;i<c4;i++){
+  const id=i===0?'C4':'C12-C4-'+i;
+  if(split){['Lavadora','Lavavajillas','Termo eléctrico'].forEach((n,j)=>one(3,id+'-'+String.fromCharCode(97+j),[n,16,2.5,20]));}else one(3,id);
+ }
+ for(let i=0;i<c5;i++)one(4,i===0?'C5':'C12-C5-'+i);
+ if(heat)one(7);if(ac)one(8);if(dryer)one(9);if(knx)one(10);
+ const groups=Math.ceil(list.length/5);
+ const idTotal=groups+(ve?1:0);
+ last={list,elevated,power,groups,ve,p1,p2,p5,kitchens,split,area,idTotal};
+ metrics([[elevated?'Elevada':'Básica','grado previsto'],[fmt(power)+' W','previsión de carga mínima o solicitada'],[fmt(power/230,1)+' A','corriente orientativa a 230 V'],[String(list.length+(ve?1:0)),'circuitos previstos'],[String(idTotal),'diferenciales propuestos']]);
+ $('jfiv-razones').textContent=(elevated?'Motivos: '+reasons.join(', ')+'. ':'No se ha identificado una condición de elevada en los datos introducidos. ')+(split?'Se ha optado por repartir como máximo cinco circuitos físicos por grupo (criterio conservador; el desdoblamiento C4 tiene la excepción de la tabla 1). ':'')+(ve?'Se reserva una protección diferencial específica para recarga; comprobar su tipo y calibre en BT-52.':'');
+ $('jfiv-cargas').textContent='Puntos previstos: '+p1+' de luz, '+p2+' tomas generales, '+kitchens+' conjuntos de cocina y electrodomésticos, '+p5+' tomas auxiliares de cocina/baño. '+(heat||ac?'Se ha previsto 1 circuito de cada servicio seleccionado; comprueba potencia, distribución por estancias y si necesita más circuitos. ':'')+'No incluye el timbre, mandos, puntos opcionales ni trazados; revísalos.';
+ const flow=$('jfiv-flujo');flow.replaceChildren(E('div','Red / contador → IGA · dimensionar','iv-node'),E('div','SPD · si procede','iv-node'));
+ for(let i=0;i<groups;i++){flow.append(E('div','ID-'+(i+1)+' · '+list.slice(i*5,i*5+5).map(x=>x.code).join(', '),'iv-node'))}
+ if(ve)flow.append(E('div','C13 · protección específica según BT-52','iv-node'));
+ const tbody=$('jfiv-circuitos');tbody.replaceChildren();
+ const sections=[1.5,2.5,4,6,10,16,25,35,50,70,95];
+ for(const c of list){
+  const tr=E('tr'),length=E('input'),section=E('select'),out=E('td','Pendiente de longitud');
+  length.type='number';length.min='0.1';length.max='1000';length.step='any';length.placeholder='m';length.setAttribute('aria-label','Longitud '+c.code);
+  for(const n of sections.filter(n=>n>=c.s)){let o=E('option',fmt(n,1));o.value=n;section.append(o)} section.value=c.s;section.setAttribute('aria-label','Sección '+c.code);
+  for(const x of [E('span',c.code+' · '+c.name),E('span',c.a+' A'),E('span',fmt(c.s,1)+' mm² · Ø '+c.tube+' mm'),length,section]){const td=E('td');td.append(x);tr.append(td)}
+  tr.append(out);tbody.append(tr);
+  function drop(){const L=Number(length.value),S=Number(section.value);if(!length.value||!Number.isFinite(L)||L<=0||L>1000){out.textContent='Pendiente de longitud válida';out.style.color='';return}
+   const du=2*.0225*L*c.a/S,pct=du/230*100;out.textContent=fmt(du,2)+' V · '+fmt(pct,2)+' % · '+(pct<=3?'Dentro del límite estimado':'Revisar sección');out.style.color=pct<=3?'#7cdeb0':'#ffb18e';
+  }
+  length.oninput=section.onchange=drop;
+ }
+ if(ve){const tr=E('tr'),td=E('td','C13 · consultar módulo de recarga para dimensionado completo; no se presupone calibre ni sección final.');td.colSpan=6;tr.append(td);tbody.append(tr)}
+ const materials=[{concepto:'IGA omnipolar · calibre y poder de corte por confirmar',cantidad:1,unidad:'ud'},{concepto:'Interruptor diferencial 30 mA · tipo y calibre por confirmar',cantidad:groups,unidad:'ud'},{concepto:'Cuadro modular · capacidad y reserva por dimensionar',cantidad:1,unidad:'ud'}];
+ for(const [a,count] of Object.entries(list.reduce((g,c)=>(g[c.a]=(g[c.a]||0)+1,g),{})))materials.push({concepto:'PIA omnipolar '+a+' A · curva y poder de corte por confirmar',cantidad:count,unidad:'ud'});
+ if(!split)materials.push({concepto:'Protecciones individuales 16 A para tomas C4 común, según solución',cantidad:3*c4,unidad:'ud'});
+ if(p2)materials.push({concepto:'Tomas generales 16 A 2P+T (C2/C7)',cantidad:p2,unidad:'ud'});
+ if(p5)materials.push({concepto:'Tomas auxiliares 16 A 2P+T (C5/C12)',cantidad:p5,unidad:'ud'});
+ materials.push({concepto:'Toma de cocina/horno 25 A 2P+T (según receptor)',cantidad:kitchens,unidad:'ud'},{concepto:'Tomas para lavadora, lavavajillas y termo 16 A 2P+T',cantidad:3*kitchens,unidad:'ud'});
+ if(dryer)materials.push({concepto:'Toma secadora 16 A 2P+T',cantidad:1,unidad:'ud'});
+ if(ve)materials.push({concepto:'Partida de recarga VE, protección específica y equipo pendientes de diseño',cantidad:1,unidad:'ud'});
+ last.materials=materials;
+ $('jfiv-materiales').replaceChildren(...materials.map(m=>E('li',m.cantidad+' × '+m.concepto)));
+ $('jfiv-send-status').textContent='';$('jfiv-resultado').hidden=false;$('jfiv-status').textContent='Predimensionado preparado. Introduce longitudes y confirma todas las condiciones.';
+}
+$('jfiv-calc').onclick=calculate;
+function go(id){const el=$(id);if(!el)return false;const view=el.closest('.vista-section');if(view&&typeof abrirModuloDirecto==='function')abrirModuloDirecto(view.id);else if(view){document.querySelectorAll('.vista-section').forEach(x=>x.classList.toggle('oculto',x!==view))}requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));return true}
+$('jfiv-presupuesto').onclick=()=>{
+ if(!last)return;
+ if(!confirm('¿Añadir estas partidas preliminares al presupuesto actual? Se conservan las partidas y precios existentes; no se añaden precios inventados.'))return;
+ const event=new CustomEvent('jfiv-partidas',{detail:{items:last.materials,descripcion:'Predimensionado de vivienda '+last.area+' m² · '+(last.elevated?'electrificación elevada':'electrificación básica')+' · '+last.list.length+' circuitos interiores'+(last.ve?' y recarga pendiente de diseño':'')+'. Confirmar cantidades, referencias, recorridos, cableado, SPD, protecciones, mano de obra y mediciones.'},cancelable:true});
+ if(!document.dispatchEvent(event)){go('jfpto-panel');$('jfiv-send-status').textContent='Partidas añadidas. Completa los precios reales y las cantidades.'}else $('jfiv-send-status').textContent='No se pudo conectar con presupuesto. Copia la lista manualmente.';
+};
+for(const btn of document.querySelectorAll('[data-jfiv-go]'))btn.onclick=()=>go(btn.dataset.jfivGo);
+const lab={iga:false,id:false,c1:false,c2:false,fault:null,tripID:false,tripC2:false};
+function energized(c){return lab.iga&&lab.id&&!lab.tripID&&lab[c]&&(c!=='c2'||!lab.tripC2)}
+function renderLab(msg){
+ const nodes=[['IGA',lab.iga,false],['Diferencial 30 mA',lab.iga&&lab.id&&!lab.tripID,lab.tripID],['C1 · Alumbrado',energized('c1'),false],['C2 · Tomas',energized('c2'),lab.tripC2]];
+ $('jfiv-lab-flow').replaceChildren(...nodes.map(([n,on,trip])=>E('div',n+' · '+(trip?'DISPARADO':on?'ACTIVO':'INACTIVO'),'iv-node '+(trip?'iv-trip':on?'iv-on':'iv-off'))));
+ $('jfiv-iga').textContent=(lab.iga?'Desconectar':'Conectar')+' IGA';
+ $('jfiv-id').textContent=(lab.tripID?'Rearmar':lab.id?'Desconectar':'Conectar')+' diferencial';
+ $('jfiv-pia1').textContent=(lab.c1?'Desconectar':'Conectar')+' C1';
+ $('jfiv-pia2').textContent=(lab.tripC2?'Rearmar':lab.c2?'Desconectar':'Conectar')+' C2';
+ $('jfiv-lab-status').textContent=msg;
+}
+function trip(){if(!lab.fault||!energized('c2'))return false;if(lab.fault==='fuga'){lab.tripID=true;lab.id=false;renderLab('Disparo didáctico del diferencial: C1 y C2 quedan sin servicio. El fallo debe eliminarse antes del rearme.')}else{lab.tripC2=true;lab.c2=false;renderLab('Disparo didáctico de C2 por '+(lab.fault==='corto'?'cortocircuito':'sobrecarga')+'. C1 puede continuar activo en este modelo. En una instalación real no se garantiza selectividad.')}return true}
+$('jfiv-iga').onclick=()=>{lab.iga=!lab.iga;if(!trip())renderLab(lab.iga?'IGA conectado virtualmente.':'IGA abierto; ningún circuito está alimentado.')};
+$('jfiv-id').onclick=()=>{if(lab.tripID){if(lab.fault){renderLab('Rearme bloqueado: elimina primero la avería virtual.');return}lab.tripID=false;lab.id=false;renderLab('Diferencial rearmado y abierto. Conéctalo manualmente si quieres continuar.');return}lab.id=!lab.id;if(!trip())renderLab('Estado del diferencial actualizado.')};
+$('jfiv-pia1').onclick=()=>{lab.c1=!lab.c1;renderLab('Estado de alumbrado C1 actualizado.')};
+$('jfiv-pia2').onclick=()=>{if(lab.tripC2){if(lab.fault){renderLab('Rearme bloqueado: elimina primero la avería virtual.');return}lab.tripC2=false;lab.c2=false;renderLab('C2 rearmado y abierto; conéctalo manualmente.');return}lab.c2=!lab.c2;if(!trip())renderLab('Estado de C2 actualizado.')};
+$('jfiv-inyectar').onclick=()=>{if(lab.fault){renderLab('Ya existe una avería virtual; elimínala antes de otra prueba.');return}lab.fault=$('jfiv-fallo').value;if(!trip())renderLab('Avería virtual registrada en C2 sin alimentación. Se manifestará al energizarlo.')};
+$('jfiv-eliminar').onclick=()=>{lab.fault=null;renderLab('Avería retirada. Los dispositivos disparados no se rearman solos.')};
+$('jfiv-reset').onclick=()=>{Object.assign(lab,{iga:false,id:false,c1:false,c2:false,fault:null,tripID:false,tripC2:false});renderLab('Banco reiniciado con todos los mandos abiertos.')};
+$('jfiv-checklist').onchange=()=>{const n=$('jfiv-checklist').querySelectorAll('input:checked').length;$('jfiv-check-status').textContent=n+' de 8 anotaciones; no acredita cumplimiento.'};
+renderLab('Banco virtual preparado. Conecta IGA, diferencial, C1 y C2 para iniciar una prueba.');
+calculate();
+})();
+
+</script>
+</section>
 
             <!-- ==================== VISTA AUTOMATISMOS, PISCINAS Y RIEGO ==================== -->
             <section id="vista-industrial" class="vista-section oculto">
@@ -2393,6 +2684,21 @@
     panel.addEventListener('input',e=>{if(e.target.id!=='jfpto-confirmar'&&!e.target.id.startsWith('jfcat-'))changed();else if(e.target.id==='jfpto-confirmar')render();});
     $('jfpto-confirmar').addEventListener('change',render);
     $('jfpto-agregar').onclick=()=>add();
+    // Integración del predimensionado de vivienda: añade partidas, nunca sustituye las existentes.
+    document.addEventListener('jfiv-partidas',event=>{
+        const d=event.detail;
+        if(!d||!Array.isArray(d.items)||!d.items.length||d.items.length>80)return;
+        const safe=d.items.filter(x=>x&&typeof x.concepto==='string'&&x.concepto.length<=200&&Number.isFinite(x.cantidad)&&x.cantidad>0&&x.cantidad<=10000&&x.unidad==='ud');
+        if(safe.length!==d.items.length)return;
+        const desc=$('jfpto-descripcion');
+        const txt=String(d.descripcion||'');
+        if(!desc.value.trim())desc.value=txt.slice(0,1800);
+        else if(!desc.value.includes(txt)&&desc.value.length+txt.length+2<=1800)desc.value+='\n'+txt;
+        for(const item of safe)add({concepto:item.concepto,cantidad:item.cantidad,unidad:item.unidad});
+        changed();status.textContent='Partidas de vivienda añadidas; conserva y revisa precios, referencias, cantidades, mano de obra y margen.';
+        event.preventDefault();
+    });
+
     function marginFrom(desc){const m=desc.match(/margen(?:\s+(?:de\s+)?(?:beneficio|ganancia))?\s*(?:del?\s*)?(\d+(?:[.,]\d+)?)\s*%/i);const n=m?Number(m[1].replace(',','.')):NaN;return Number.isFinite(n)&&n>=0&&n<=95?n:null;}
     $('jfpto-ia').onclick=async()=>{
         const desc=$('jfpto-descripcion').value.trim();
