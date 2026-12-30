@@ -175,6 +175,7 @@
                             
                         
                                 <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-cuadro3d')"><span>🧩 Cuadro eléctrico 3D</span></a></li>
+                                <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-lab-jf')"><span>🧪 Laboratorio interactivo J.F</span></a></li>
                                 <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-esquemas-cade')"><span>📐 Esquemas CADe SIMU</span></a></li>
                         
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-vuelta-auto')"><span>🔁 Inversión de giro</span></a></li>
@@ -329,6 +330,10 @@
                         <h3>Solar Fotovoltaica (BT-40)</h3>
                         <p style="color: #a0aec0; font-size: 0.9rem;">Cálculo strings, protecciones gPV, descargadores DC/AC y anti-isla.</p>
                     </div>
+                    <div class="tarjeta-modulo" data-jf-original-photo="industrial" onclick="abrirModuloDirecto('vista-lab-jf')">
+                        <h3>Laboratorio interactivo J.F</h3>
+                        <p style="color:#a0aec0;font-size:.9rem;">Edita esquemas de mando, simula contactores y temporizadores, comprueba secuencias y guarda tus circuitos.</p>
+                    </div>
                     <div data-jf-original-photo="industrial" class="tarjeta-modulo" onclick="verificarYEntrar('vista-industrial')">
                         <span class="insignia-candado">🔒 PRO</span>
                         <div style="font-size: 2rem; margin-bottom: 10px;">⚙️</div>
@@ -350,7 +355,350 @@
                 </div>
             </section>
 
-            <!-- ==================== VISTA URGENCIAS 24/7 ==================== -->
+            <style>
+#jflg-centro{--lg-muted:#a8bed0;--lg-line:#385164;--lg-panel:#152632;--lg-green:#75e4b7}
+#jflg-centro .lg-toolbar,#jflg-centro .lg-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:11px 0}
+#jflg-centro .lg-toolbar select{max-width:390px;flex:1 1 270px}#jflg-centro button{padding:9px 13px;font-size:.84rem;white-space:normal}
+#jflg-centro .lg-primary{background:#08796d}#jflg-centro .lg-danger{background:#913b42}#jflg-centro .lg-secondary{background:#25475c}
+#jflg-centro h2,#jflg-centro h3{margin:0 0 10px}#jflg-centro p{line-height:1.55}
+#jflg-centro .lg-muted{color:var(--lg-muted);font-size:.85rem;margin:6px 0}
+#jflg-centro .lg-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:14px;align-items:start}
+#jflg-centro .lg-card{background:var(--lg-panel);border:1px solid var(--lg-line);border-radius:9px;padding:13px;min-width:0;margin-bottom:12px}
+#jflg-centro .lg-canvas{background:#0b1821;background-image:radial-gradient(#253645 0.7px,transparent 0.7px);background-size:16px 16px;overflow:auto;max-height:620px;border:1px solid #3b586b;border-radius:7px;min-height:180px}
+#jflg-centro .lg-canvas svg{min-width:680px;display:block;width:100%;height:auto}
+#jflg-centro .lg-metrics{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#jflg-centro .lg-ind{flex:1 1 105px;border:1px solid #415a6d;border-radius:6px;padding:9px;background:#10202c;font-size:.81rem;line-height:1.5}
+#jflg-centro .lg-ind strong{display:block;color:#a8c0d3}#jflg-centro .lg-ind.active{background:#163e33;border-color:#50c99c;color:#b1f4d5}
+#jflg-centro .lg-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:10px 0}
+#jflg-centro .lg-input{border:1px solid #3c5769;background:#10202c;border-radius:7px;padding:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.79rem}
+#jflg-centro .lg-input input[type=checkbox]{width:auto;margin:0}#jflg-centro .lg-input button{font-size:.72rem;padding:5px 8px}#jflg-centro .lg-input span{flex-basis:100%}
+#jflg-centro .lg-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+#jflg-centro .lg-field label{display:block;font-size:.81rem;color:#b9ccdb;margin:0 0 5px}
+#jflg-centro .lg-field select,#jflg-centro .lg-field input{width:100%;padding:8px;min-width:0;box-sizing:border-box}
+#jflg-centro .lg-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+#jflg-centro .lg-contact{display:grid;grid-template-columns:minmax(68px,1fr) 64px auto auto auto;gap:4px;align-items:center;border:1px solid #334d60;background:#10212c;border-radius:6px;padding:5px}
+#jflg-centro .lg-contact select{padding:7px 4px;min-width:0;width:100%;font-size:.8rem}#jflg-centro .lg-contact button{padding:6px 7px;font-size:.75rem}
+#jflg-centro .lg-log{max-height:175px;overflow:auto;background:#0d1923;border:1px solid var(--lg-line);border-radius:6px;padding:10px 10px 10px 27px;font-size:.82rem;line-height:1.5}
+#jflg-centro .lg-status{min-height:1.2em;color:#bcd3e2;font-size:.85rem;overflow-wrap:anywhere}
+#jflg-centro .lg-warn{padding:10px;border-left:3px solid #dcb659;background:#342d22;color:#ffe0a0;font-size:.84rem;border-radius:4px}
+#jflg-centro .lg-pass{color:#81e4b3}#jflg-centro .lg-fail{color:#ffb5a8}
+#jflg-centro .lg-file{font-size:.82rem;max-width:100%}
+#jflg-centro .lg-dot{display:inline-block;width:10px;height:10px;background:#8ee5ba;border-radius:50%;margin-right:5px}
+@media(max-width:1050px){#jflg-centro .lg-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#jflg-centro .lg-card{padding:9px}#jflg-centro .lg-contact{grid-template-columns:minmax(55px,1fr) 57px auto auto auto}#jflg-centro .lg-contact button{padding:6px 5px}}
+</style>
+<section id="vista-lab-jf" class="vista-section oculto">
+<header><button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button><h1>Laboratorio eléctrico interactivo J.F</h1></header>
+<div id="jflg-centro">
+<div class="seccion-bloque">
+<h2>Banco de mando · Editor de lógica</h2>
+<p class="lg-muted">Diseña un esquema de contactos, prueba sus estados y comprueba la secuencia de funcionamiento. Los raíles representan lógica booleana virtual; no existe conexión a ninguna instalación eléctrica.</p>
+<div class="lg-toolbar">
+ <label for="jflg-preset">Circuito:</label><select id="jflg-preset"><option value="direct">Arranque directo</option><option value="reverse">Inversión de giro</option><option value="star">Estrella–triángulo</option><option value="timer">Temporizador TON</option><option value="tank">Bomba con sensores de nivel</option><option value="light">Iluminación en paralelo</option><option value="ve">Vehículo eléctrico · permisos</option><option value="pv">Fotovoltaica · permisos de red</option><option value="blank">Circuito personalizado</option></select>
+ <button type="button" id="jflg-load" class="lg-secondary">Cargar circuito</button>
+ <button type="button" id="jflg-run" class="lg-primary">▶ Iniciar simulación</button><button type="button" id="jflg-stop">■ Detener</button><button type="button" id="jflg-fault" class="lg-danger">Disparo / emergencia virtual</button><button type="button" id="jflg-reset">Rearmar</button>
+</div>
+<p id="jflg-status" class="lg-status" role="status"></p>
+<div class="lg-grid">
+<div>
+ <div class="lg-card">
+ <h3 id="jflg-title">Circuito</h3>
+ <div class="lg-canvas" id="jflg-canvas" role="region" aria-label="Esquema de mando virtual" tabindex="0"></div>
+ <p class="lg-muted"><span class="lg-dot"></span>Verde: continuidad lógica desde el raíl izquierdo. NO: normalmente abierto. NC: normalmente cerrado. K/KM: bobina. H: piloto. TON: temporizador a la conexión.</p>
+ <div id="jflg-indicators" class="lg-metrics" aria-label="Estado de salidas"></div>
+ </div>
+ <div class="lg-card">
+ <h3>Mandos y sensores</h3><p class="lg-muted">Pulso = 0,4 s; marcado = señal mantenida. Usa S1 para marcha, S0 para paro y S2 para marcha inversa. F1 representa un fallo térmico en las plantillas que lo utilizan.</p>
+ <div id="jflg-inputs" class="lg-inputs"></div>
+ </div>
+</div>
+<div>
+ <div class="lg-card" id="jflg-editor">
+ <h3>Editar el circuito</h3>
+ <p class="lg-muted">Serie = AND. Ramas paralelas = OR. Detén la simulación para editar. Las referencias de contactos pueden pertenecer a entradas, bobinas o temporizadores.</p>
+ <div class="lg-fields">
+ <div class="lg-field"><label for="jflg-rung">Línea (salida)</label><select id="jflg-rung"></select></div>
+ <div class="lg-field"><label for="jflg-branch">Rama en paralelo</label><select id="jflg-branch"></select></div>
+ </div>
+ <div class="lg-actions"><button type="button" id="jflg-add-rung">+ Línea</button><button type="button" id="jflg-del-rung">Quitar línea</button><button type="button" id="jflg-add-branch">+ Rama</button><button type="button" id="jflg-del-branch">Quitar rama</button></div>
+ <div class="lg-fields">
+ <div class="lg-field"><label for="jflg-tag">Referencia de salida</label><input id="jflg-tag" maxlength="10" autocomplete="off"></div>
+ <div class="lg-field"><label for="jflg-type">Tipo</label><select id="jflg-type"><option value="coil">Bobina</option><option value="lamp">Piloto</option><option value="ton">TON</option></select></div>
+ <div class="lg-field"><label for="jflg-delay">TON (s)</label><input id="jflg-delay" type="number" min="0.1" max="60" step="0.1" value="3"></div>
+ </div>
+ <button type="button" id="jflg-apply-output" class="lg-secondary">Aplicar salida</button>
+ <h4 style="margin:14px 0 4px">Contactos en serie de la rama</h4>
+ <div id="jflg-contacts" class="lg-list"></div>
+ <div class="lg-actions"><button type="button" id="jflg-add-contact" class="lg-secondary">+ Contacto</button></div>
+ <details>
+ <summary style="cursor:pointer;color:#a0dce1">Enclavamiento virtual entre bobinas</summary>
+ <p class="lg-muted">Bloquea el simulador si ambas salidas terminan activadas. No sustituye a los contactos de enclavamiento; crea también la lógica NC necesaria.</p>
+ <div class="lg-fields"><div class="lg-field"><label for="jflg-lock-a">Bobina A</label><select id="jflg-lock-a"></select></div><div class="lg-field"><label for="jflg-lock-b">Bobina B</label><select id="jflg-lock-b"></select></div></div>
+ <button type="button" id="jflg-lock-add">Añadir enclavamiento</button><div id="jflg-locks" class="lg-list"></div>
+ </details>
+ <p id="jflg-edit-status" role="status" class="lg-status"></p>
+ </div>
+ <div class="lg-card">
+ <h3>Guardar y recuperar</h3>
+ <div class="lg-actions"><button type="button" id="jflg-save">Guardar en este navegador</button><button type="button" id="jflg-restore">Recuperar</button><button type="button" id="jflg-export">Exportar JSON</button></div>
+ <label for="jflg-import" class="lg-muted">Importar un circuito J.F JSON</label><input type="file" id="jflg-import" class="lg-file" accept=".json,application/json">
+ <p id="jflg-file-status" class="lg-status" role="status"></p>
+ </div>
+</div>
+</div>
+<div class="lg-grid">
+ <div class="lg-card"><h3>Práctica y comprobación</h3><p id="jflg-task" class="lg-muted"></p><div class="lg-actions"><button type="button" id="jflg-check" class="lg-primary">Comprobar secuencia de ejemplo</button><button type="button" id="jflg-elena">Pedir explicación a Elena</button></div><div id="jflg-check-result" role="status" class="lg-muted"></div><p class="lg-muted">Las pruebas verifican ejemplos lógicos concretos y no acreditan un montaje real ni todas las combinaciones posibles.</p></div>
+ <div class="lg-card"><h3>Registro de eventos</h3><ol id="jflg-log" class="lg-log"></ol><button type="button" id="jflg-clear-log">Limpiar registro</button></div>
+</div>
+<p class="lg-warn">Solo para formación. El modelo no simula tensión, corriente, potencia, cabos físicos, contactos soldados, tiempos reales de contactores, capacidad de corte ni protecciones de una instalación. No utilices el dibujo como plano de cableado o de puesta en servicio.</p>
+<div class="lg-actions"><button type="button" data-jflg-go="vista-industrial">Taller industrial existente</button><button type="button" data-jflg-go="vista-solar">Taller fotovoltaico</button><button type="button" data-jflg-go="vista-ve">Taller de recarga VE</button><button type="button" data-jflg-go="vista-interiores">Instalaciones interiores</button></div>
+</div></div></section>
+
+<script>
+(function(){
+'use strict';
+const INPUTS={S1:'Marcha / pulsador 1',S0:'Paro (pulsado)',S2:'Marcha inversa / pulsador 2',F1:'Fallo térmico simulado',X1:'Sensor / entrada 1',X2:'Sensor / entrada 2',X3:'Sensor / entrada 3'};
+const c=(tag,type='NO')=>({tag,type});
+const rung=(tag,type,branches,delay=0)=>({tag,type,branches,delay});
+const presets={
+ direct:{name:'Arranque directo con auto-mantenimiento',task:'Pulsa Marcha, suelta el pulsador y comprueba que KM1 sigue activo. Pulsa Paro y verifica que el motor no se vuelve a activar al soltarlo.',pairs:[],rungs:[rung('KM1','coil',[[c('S0','NC'),c('F1','NC'),c('S1')],[c('S0','NC'),c('F1','NC'),c('KM1')]]),rung('H1','lamp',[[c('KM1')]])]},
+ reverse:{name:'Inversión de giro con enclavamiento',task:'Arranca KM1 con S1. Pulsa S2 sin parar: KM2 debe permanecer apagado. Para con S0 y arranca KM2. Las dos bobinas nunca deben permanecer energizadas juntas.',pairs:[['KM1','KM2']],rungs:[rung('KM1','coil',[[c('S0','NC'),c('F1','NC'),c('KM2','NC'),c('S1')],[c('S0','NC'),c('F1','NC'),c('KM2','NC'),c('KM1')]]),rung('KM2','coil',[[c('S0','NC'),c('F1','NC'),c('KM1','NC'),c('S2')],[c('S0','NC'),c('F1','NC'),c('KM1','NC'),c('KM2')]])]},
+ star:{name:'Arranque estrella–triángulo',task:'Pulsa Marcha. Comprueba KM1 + KM2 (estrella), pausa con ambas ramas abiertas y KM1 + KM3 (triángulo). Modifica el tiempo de T1 y prueba de nuevo. Los tiempos son de práctica, no de dimensionamiento real.',pairs:[['KM2','KM3']],rungs:[rung('KM1','coil',[[c('S0','NC'),c('F1','NC'),c('S1')],[c('S0','NC'),c('F1','NC'),c('KM1')]]),rung('T1','ton',[[c('KM1')]],5),rung('KM2','coil',[[c('KM1'),c('T1','NC'),c('KM3','NC')]]),rung('T2','ton',[[c('KM1'),c('T1'),c('KM2','NC')]],0.5),rung('KM3','coil',[[c('KM1'),c('T2'),c('KM2','NC')]])]},
+ timer:{name:'Temporización a la conexión (TON)',task:'Activa X1. H1 se ilumina tras el tiempo de T1; al desactivar X1 el temporizador vuelve a cero. Prueba retirando X1 antes de que termine.',pairs:[],rungs:[rung('T1','ton',[[c('X1')]],3),rung('H1','lamp',[[c('T1')]])]},
+ tank:{name:'Bomba con dos sensores de nivel',task:'X1 representa petición de llenado y X2 nivel máximo. Activa X1, luego retíralo: KM1 se mantiene. Activa X2 para detener la bomba. Representación booleana exclusivamente.',pairs:[],rungs:[rung('KM1','coil',[[c('X2','NC'),c('F1','NC'),c('X1')],[c('X2','NC'),c('F1','NC'),c('KM1')]]),rung('H1','lamp',[[c('KM1')]])]},
+ light:{name:'Iluminación con dos órdenes en paralelo',task:'Activa X1 o X2 para encender H1. Si ambas están desactivadas H1 se apaga. Cambia un contacto a NC y comprueba el resultado.',pairs:[],rungs:[rung('H1','lamp',[[c('X1')],[c('X2')]])]},
+ ve:{name:'Recarga VE · permisos virtuales',task:'X1 representa conexión, X2 autorización y X3 capacidad disponible. Activa los tres: KM1 está permitido. Retira cualquier permiso o activa F1 y comprueba el corte lógico. No simula CP/PP, comunicación, protección diferencial ni protocolo de recarga.',pairs:[],rungs:[rung('KM1','coil',[[c('X1'),c('X2'),c('X3'),c('F1','NC')]]),rung('H1','lamp',[[c('KM1')]])]},
+ pv:{name:'Fotovoltaica · permisos virtuales de red',task:'X1 representa generación disponible, X2 red disponible y X3 autorización virtual. Activa los permisos y verifica que K1 representa una habilitación lógica. Retira la red y comprueba el bloqueo. No es una prueba de anti-isla ni un modelo de inversor.',pairs:[],rungs:[rung('K1','coil',[[c('X1'),c('X2'),c('X3'),c('F1','NC')]]),rung('H1','lamp',[[c('K1')]])]},
+ blank:{name:'Circuito personalizado',task:'Crea líneas de mando, contactos NO/NC y bobinas. Las ramas paralelas actúan como OR; los contactos en serie, como AND.',pairs:[],rungs:[rung('K1','coil',[[c('S1')]])]}
+};
+const clone=x=>JSON.parse(JSON.stringify(x));
+function preset(id){if(!Object.hasOwn(presets,id))throw Error('Plantilla desconocida.');return {...clone(presets[id]),preset:id};}
+function validate(p){
+ if(!p||typeof p!=='object'||!Array.isArray(p.rungs)||p.rungs.length<1||p.rungs.length>16)throw Error('El circuito debe tener entre 1 y 16 líneas.');
+ if(!Array.isArray(p.pairs)||p.pairs.length>8)throw Error('Enclavamientos no válidos.');
+ const known=new Set(Object.keys(INPUTS)),outputs=new Set();
+ for(const r of p.rungs){
+  if(!r||typeof r.tag!=='string'||!/^[A-Z][A-Z0-9_]{0,9}$/.test(r.tag)||known.has(r.tag))throw Error('Identificador de salida no válido o repetido: '+String(r?.tag??'').slice(0,20));
+  known.add(r.tag);outputs.add(r.tag);
+  if(!['coil','lamp','ton'].includes(r.type))throw Error('Tipo de salida no válido.');
+  if(r.type==='ton'&&(!Number.isFinite(r.delay)||r.delay<0.1||r.delay>60))throw Error('TON: tiempo entre 0,1 y 60 segundos.');
+  if(!Array.isArray(r.branches)||r.branches.length<1||r.branches.length>4)throw Error('Cada línea debe tener de 1 a 4 ramas.');
+  for(const branch of r.branches){if(!Array.isArray(branch)||branch.length<1||branch.length>8)throw Error('Cada rama debe tener de 1 a 8 contactos.');}
+ }
+ for(const r of p.rungs)for(const branch of r.branches)for(const x of branch)if(!x||!known.has(x.tag)||!['NO','NC'].includes(x.type))throw Error('Contacto sin una referencia válida en '+r.tag+'.');
+ for(const pair of p.pairs)if(!Array.isArray(pair)||pair.length!==2||pair[0]===pair[1]||!outputs.has(pair[0])||!outputs.has(pair[1])||pair.some(t=>p.rungs.find(r=>r.tag===t).type!=='coil'))throw Error('El enclavamiento debe unir dos bobinas existentes y distintas.');
+ return true;
+}
+function empty(p){return {out:Object.fromEntries(p.rungs.map(r=>[r.tag,false])),starts:{},active:{}}}
+function solve(p,input,previous,now){
+ validate(p);const base=previous||empty(p);let out={...base.out},seen=new Set();
+ const read=(tag,o)=>Object.hasOwn(INPUTS,tag)?Boolean(input[tag]):Boolean(o[tag]);
+ const closed=(x,o)=>x.type==='NO'?read(x.tag,o):!read(x.tag,o);
+ for(let round=0;round<40;round++){
+  const signature=p.rungs.map(r=>out[r.tag]?1:0).join('');
+  if(seen.has(signature))throw Error('Circuito inestable: revisa las realimentaciones y los enclavamientos.');
+  seen.add(signature);
+  const next={},starts={},active={};
+  for(const r of p.rungs){
+   const energized=r.branches.some(b=>b.every(x=>closed(x,out)));active[r.tag]=energized;
+   if(r.type==='ton'){if(energized){const start=Number.isFinite(base.starts[r.tag])?base.starts[r.tag]:now;starts[r.tag]=start;next[r.tag]=now-start>=r.delay*1000;}else next[r.tag]=false;}
+   else next[r.tag]=energized;
+  }
+  if(p.rungs.every(r=>Boolean(next[r.tag])===Boolean(out[r.tag]))){
+   for(const [a,b] of p.pairs)if(next[a]&&next[b])throw Error('Enclavamiento virtual: '+a+' y '+b+' activos simultáneamente.');
+   return {out:next,starts,active};
+  }
+  out=next;
+ }
+ throw Error('El circuito no alcanza un estado lógico estable.');
+}
+function check(p,id){
+ validate(p);
+ if(!['direct','reverse','star','timer','tank','light','ve','pv'].includes(id))return [{name:'Estructura y referencias del circuito',ok:true}];
+ let s=empty(p),t=0,all=[];
+ function tick(i,ms=0){t+=ms;s=solve(p,i,s,t);return s.out;}
+ function test(name,call){try{all.push({name,ok:Boolean(call())})}catch(e){all.push({name,ok:false,detail:e.message});s=empty(p);t=0;}}
+ const d1=(p.rungs.find(r=>r.tag==='T1')?.delay||3)*1000,d2=(p.rungs.find(r=>r.tag==='T2')?.delay||0.5)*1000;
+ if(id==='direct'){test('Marcha y retención',()=>tick({S1:true}).KM1&&tick({}).KM1);test('Paro y no rearranque',()=>!tick({S0:true}).KM1&&!tick({}).KM1);test('Fallo térmico abre el mando',()=>tick({S1:true}).KM1&&!tick({F1:true}).KM1);}
+ if(id==='reverse'){test('Marcha directa',()=>tick({S1:true}).KM1&&!s.out.KM2);test('Orden opuesta bloqueada',()=>tick({S2:true}).KM1&&!s.out.KM2);test('Paro y marcha inversa',()=>!tick({S0:true}).KM1&&tick({S2:true}).KM2&&!s.out.KM1);test('Fallo térmico',()=>!tick({F1:true}).KM2);}
+ if(id==='star'){test('Estado inicial en estrella',()=>tick({S1:true}).KM1&&s.out.KM2&&!s.out.KM3);test('Transición sin estrella ni triángulo',()=>tick({},d1+1).KM1&&!s.out.KM2&&!s.out.KM3);test('Marcha en triángulo tras pausa',()=>tick({},d2+1).KM1&&s.out.KM3&&!s.out.KM2);test('Paro y rearme sin autoarranque',()=>!tick({S0:true}).KM1&&!s.out.KM2&&!s.out.KM3&&!tick({}).KM1);}
+ if(id==='timer'){test('TON no activa inmediatamente',()=>!tick({X1:true}).H1);test('TON activa después del tiempo',()=>tick({X1:true},d1+1).H1);test('Reinicio al retirar la señal',()=>!tick({}).H1);}
+ if(id==='tank'){test('Petición y retención',()=>tick({X1:true}).KM1&&tick({}).KM1);test('Nivel máximo para y no rearranca',()=>!tick({X2:true}).KM1&&!tick({}).KM1);}
+ if(id==='light'){test('X1 enciende',()=>tick({X1:true}).H1);test('X2 enciende',()=>tick({X2:true}).H1);test('Sin entradas se apaga',()=>!tick({}).H1);}
+ if(id==='ve'||id==='pv'){const k=id==='ve'?'KM1':'K1';test('Permiso solo con todas las entradas',()=>!tick({X1:true,X2:true})[k]&&tick({X1:true,X2:true,X3:true})[k]);test('Pérdida de permiso detiene la salida',()=>!tick({X1:true,X3:true})[k]);test('Fallo impide habilitación',()=>!tick({X1:true,X2:true,X3:true,F1:true})[k]);}
+ return all;
+}
+globalThis.JFLogicLab=Object.freeze({INPUTS,presets,preset,validate,empty,solve,check,clone});
+})();
+
+(function(){
+'use strict';
+const L=globalThis.JFLogicLab,$=id=>document.getElementById('jflg-'+id);
+if(!$('centro')||!L)return;
+const {INPUTS,preset,validate,empty,solve,check,clone}=L;
+let project=preset('direct'),ridx=0,bidx=0,dirty=false,running=false,blocked=false,interval=null,state=empty(project),inputs={},pulse={},now=0;
+const KEY='jf-logic-lab-v1',NS='http://www.w3.org/2000/svg';
+const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+const status=(text,id='status')=>$(id).textContent=text;
+const outputName=r=>r.type==='ton'?'TON':r.type==='lamp'?'Piloto':'Bobina';
+function log(text){const e=node('li',new Date().toLocaleTimeString('es-ES')+' · '+text);$('log').prepend(e);while($('log').children.length>30)$('log').lastElementChild.remove();}
+function selectValues(el,values,value){el.replaceChildren();for(const [v,t] of values){const o=node('option',t);o.value=v;el.append(o);}if(values.some(x=>x[0]===value))el.value=value;else if(values.length)el.value=values[0][0];}
+function refs(){return [...Object.keys(INPUTS),...project.rungs.map(r=>r.tag)].map(x=>[x,x]);}
+function s(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+function draw(){
+ const width=Math.max(780,190+Math.max(...project.rungs.flatMap(r=>r.branches.map(b=>b.length)))*106),left=42,join=width-126,right=width-42;
+ let h=64;const layout=project.rungs.map(r=>{const y=h;h+=76+Math.max(0,r.branches.length-1)*58;return {r,y};});h+=28;
+ const svg=s('svg',{viewBox:'0 0 '+width+' '+h,role:'img','aria-label':'Esquema de contactos de '+project.name});
+ const green='#78e7ae',off='#668298',text='#d4e5ef',muted='#a3bdd0';
+ const line=(x1,y1,x2,y2,on=false,w=2)=>svg.append(s('line',{x1,y1,x2,y2,stroke:on?green:off,'stroke-width':w,'stroke-linecap':'round'}));
+ const label=(x,y,t,fill=text,anchor='middle',size=12)=>svg.append(s('text',{x,y,fill,'text-anchor':anchor,'font-size':size,'font-family':'Arial, sans-serif'},t));
+ const dot=(x,y,on)=>svg.append(s('circle',{cx:x,cy:y,r:3,fill:on?green:off}));
+ const active=tag=>Object.hasOwn(INPUTS,tag)?Boolean(inputs[tag]):Boolean(state.out[tag]);
+ label(left,25,'1',text);label(right,25,'0',text);label(width/2,25,running?'Simulación activa':'Simulación detenida',running?green:muted,'middle',13);
+ line(left,35,left,h-10,running,3);line(right,35,right,h-10,false,3);
+ layout.forEach(({r,y},ix)=>{
+  const y0=y+16,last=y0+(r.branches.length-1)*58;
+  if(ix===ridx)svg.append(s('rect',{x:left+6,y:y-21,width:right-left-12,height:last-y+47,rx:5,fill:'#164253','fill-opacity':.22,stroke:'#306272','stroke-dasharray':'5 5'}));
+  label(left-8,y0+4,String(ix+1).padStart(2,'0'),muted,'end',10);
+  let any=false;
+  r.branches.forEach((b,bi)=>{
+   const yy=y0+bi*58,gap=(join-left-40)/(b.length);let live=running,cursor=left;
+   dot(left,yy,live);
+   b.forEach((x,i)=>{
+    const cx=left+20+(i+.5)*gap,closed=x.type==='NO'?active(x.tag):!active(x.tag),next=live&&closed;
+    line(cursor,yy,cx-13,yy,live);line(cx-13,yy-12,cx-13,yy+12,live);line(cx+13,yy-12,cx+13,yy+12,next);
+    if(x.type==='NC')line(cx-16,yy+14,cx+16,yy-14,next||live);
+    label(cx,yy-17,x.tag,text,'middle',12);label(cx,yy+27,x.type+(closed?' · C':' · A'),closed?'#9ed6c4':muted,'middle',10);
+    cursor=cx+13;live=next;
+   });
+   line(cursor,yy,join,yy,live);dot(join,yy,live);any=any||live;
+  });
+  line(join,y0,join,last,any);const cx=width-84,on=running&&Boolean(state.out[r.tag]);
+  line(join,y0,cx-23,y0,any);line(cx+23,y0,right,y0,on);dot(right,y0,on);
+  if(r.type==='lamp'){
+   svg.append(s('circle',{cx,cy:y0,r:17,stroke:on?green:off,'stroke-width':2,fill:on?'#235749':'#152b36'}));line(cx-10,y0-10,cx+10,y0+10,on);line(cx-10,y0+10,cx+10,y0-10,on);
+  }else if(r.type==='ton'){
+   svg.append(s('rect',{x:cx-22,y:y0-15,width:44,height:30,rx:3,stroke:on?green:off,'stroke-width':2,fill:on?'#235749':'#152b36'}));label(cx,y0+4,'TON',on?green:text,'middle',10);
+  }else{
+   svg.append(s('path',{d:'M '+(cx-23)+' '+y0+' h5 M '+(cx-5)+' '+(y0-16)+' Q '+(cx-26)+' '+y0+' '+(cx-5)+' '+(y0+16)+' M '+(cx+5)+' '+(y0-16)+' Q '+(cx+26)+' '+y0+' '+(cx+5)+' '+(y0+16)+' M '+(cx+18)+' '+y0+' h5',stroke:on?green:off,'stroke-width':2,fill:'none'}));
+  }
+  label(cx,y0-23,r.tag,on?green:text,'middle',13);
+  label(cx,y0+30,r.type==='ton'?r.delay+' s':outputName(r),muted,'middle',11);
+ });
+ $('canvas').replaceChildren(svg);
+}
+const inputUI={};
+function buildInputs(){
+ $('inputs').replaceChildren();
+ for(const [tag,name] of Object.entries(INPUTS)){
+  const box=node('div');box.className='lg-input';const caption=node('span',tag+' · '+name);
+  const c=node('input');c.type='checkbox';c.setAttribute('aria-label','Señal mantenida '+tag);
+  const b=node('button','Pulso');b.type='button';b.setAttribute('aria-label','Pulso de '+tag);
+  c.onchange=()=>{if(!running)return;clearTimeout(pulse[tag]);delete pulse[tag];inputs[tag]=c.checked;log(tag+(c.checked?' activada':' desactivada'));tick();};
+  b.onclick=()=>{if(!running)return;clearTimeout(pulse[tag]);inputs[tag]=true;c.checked=true;log('Pulso '+tag);tick();if(running)pulse[tag]=setTimeout(()=>{if(!running)return;inputs[tag]=false;c.checked=false;delete pulse[tag];tick();},400);};
+  box.append(c,b,caption);$('inputs').append(box);inputUI[tag]={c,b};
+ }
+}
+function paint(){
+ draw();$('indicators').replaceChildren();
+ for(const r of project.rungs){
+  const on=running&&state.out[r.tag];const box=node('div');box.className='lg-ind'+(on?' active':'');
+  const label=node('strong',r.tag+' · '+outputName(r));
+  let msg=on?'Activo':'Reposo';
+  if(r.type==='ton'&&running&&state.active[r.tag])msg=on?'Tiempo cumplido':Math.max(0,(r.delay-(now-state.starts[r.tag])/1000)).toFixed(1)+' s restantes';
+  box.append(label,node('span',msg));$('indicators').append(box);
+ }
+}
+function controls(){
+ $('run').disabled=running||blocked;$('stop').disabled=!running;$('reset').disabled=running;$('check').disabled=running;
+ $('load').disabled=running;$('restore').disabled=running;$('import').disabled=running;
+ for(const e of $('editor').querySelectorAll('button,input,select'))e.disabled=running;
+ for(const {c,b} of Object.values(inputUI)){c.disabled=b.disabled=!running;}
+}
+function stop(message,trip=false){
+ if(interval!==null)clearInterval(interval);interval=null;
+ for(const t of Object.values(pulse))clearTimeout(t);pulse={};
+ running=false;blocked=trip;inputs={};state=empty(project);Object.values(inputUI).forEach(({c})=>c.checked=false);
+ status(message);log(message);paint();controls();renderEditor();
+}
+function tick(){
+ if(!running)return;
+ now=performance.now();
+ try{
+  const next=solve(project,inputs,state,now);
+  for(const r of project.rungs)if(Boolean(next.out[r.tag])!==Boolean(state.out[r.tag]))log(r.tag+(next.out[r.tag]?' activa':' desactiva'));
+  state=next;paint();
+ }catch(e){stop('Bloqueo de simulación: '+e.message,true);}
+}
+function start(){if(running||blocked)return;try{validate(project)}catch(e){status(e.message);return;}running=true;inputs={};state=empty(project);status('Simulación en marcha. Usa los mandos virtuales.');log('Simulación iniciada');controls();tick();if(running)interval=setInterval(tick,120);}
+$('run').onclick=start;$('stop').onclick=()=>stop('Simulación detenida. Todas las salidas en reposo.');
+$('fault').onclick=()=>stop('Disparo virtual: salidas en reposo. Rearma antes de volver a iniciar.',true);
+$('reset').onclick=()=>{if(!running)stop('Rearme completado. Inicia la simulación manualmente.');};
+function current(){return project.rungs[ridx]}
+function edit(fn){
+ if(running){status('Detén la simulación antes de editar.','edit-status');return;}
+ const old=clone(project),ri=ridx,bi=bidx;
+ try{fn();validate(project);dirty=true;state=empty(project);$('check-result').replaceChildren();renderEditor();paint();status('Circuito actualizado.','edit-status');}
+ catch(e){project=old;ridx=ri;bidx=bi;renderEditor();status(e.message,'edit-status');}
+}
+function selectField(values,cur,on){const e=node('select');selectValues(e,values,cur);e.onchange=()=>on(e.value);e.disabled=running;return e}
+function makeButton(label,action,title){const b=node('button',label);b.type='button';if(title)b.setAttribute('aria-label',title);b.onclick=action;b.disabled=running;return b;}
+function renderEditor(){
+ const r=current();bidx=Math.min(bidx,r.branches.length-1);
+ selectValues($('rung'),project.rungs.map((x,i)=>[String(i),(i+1)+' · '+x.tag]),String(ridx));
+ selectValues($('branch'),r.branches.map((x,i)=>[String(i),'Rama '+(i+1)]),String(bidx));
+ $('tag').value=r.tag;$('type').value=r.type;$('delay').value=r.type==='ton'?r.delay:3;$('delay').disabled=running||r.type!=='ton';
+ $('contacts').replaceChildren();
+ r.branches[bidx].forEach((x,i)=>{
+  const box=node('div');box.className='lg-contact';
+  const tag=selectField(refs(),x.tag,v=>edit(()=>{current().branches[bidx][i].tag=v;}));tag.setAttribute('aria-label','Referencia contacto '+(i+1));
+  const contact=selectField([['NO','NA/NO'],['NC','NC']],x.type,v=>edit(()=>{current().branches[bidx][i].type=v;}));contact.setAttribute('aria-label','Tipo contacto '+(i+1));
+  const swap=delta=>edit(()=>{const a=current().branches[bidx],j=i+delta;if(j<0||j>=a.length)throw Error('El contacto ya está en el extremo.');[a[i],a[j]]=[a[j],a[i]];});
+  box.append(tag,contact,makeButton('←',()=>swap(-1),'Mover contacto a la izquierda'),makeButton('→',()=>swap(1),'Mover contacto a la derecha'),makeButton('×',()=>edit(()=>{const a=current().branches[bidx];if(a.length===1)throw Error('Debe permanecer al menos un contacto por rama.');a.splice(i,1);}), 'Quitar contacto'));
+  $('contacts').append(box);
+ });
+ const coils=project.rungs.filter(x=>x.type==='coil').map(x=>[x.tag,x.tag]);selectValues($('lock-a'),coils,$('lock-a').value);selectValues($('lock-b'),coils,$('lock-b').value);
+ $('locks').replaceChildren();project.pairs.forEach((pair,i)=>{const e=node('div',pair.join(' ↔ ')+' ');e.append(makeButton('Quitar',()=>edit(()=>project.pairs.splice(i,1))));$('locks').append(e);});
+ $('title').textContent=project.name+(dirty?' · editado':'');$('task').textContent=project.task;controls();$('delay').disabled=running||r.type!=='ton';
+}
+$('rung').onchange=()=>{ridx=Number($('rung').value);bidx=0;renderEditor();paint();};
+$('branch').onchange=()=>{bidx=Number($('branch').value);renderEditor();};
+$('type').onchange=()=>{$('delay').disabled=running||$('type').value!=='ton';};
+$('apply-output').onclick=()=>edit(()=>{
+ const r=current(),old=r.tag,tag=$('tag').value.trim().toUpperCase(),type=$('type').value,delay=Number($('delay').value);
+ r.tag=tag;r.type=type;r.delay=type==='ton'?delay:0;
+ if(tag!==old){for(const x of project.rungs)for(const branch of x.branches)for(const q of branch)if(q.tag===old)q.tag=tag;project.pairs=project.pairs.map(p=>p.map(x=>x===old?tag:x));}
+});
+$('add-rung').onclick=()=>edit(()=>{if(project.rungs.length>=16)throw Error('Máximo de 16 líneas.');let n=1;while(project.rungs.some(x=>x.tag==='K'+n))n++;project.rungs.push({tag:'K'+n,type:'coil',delay:0,branches:[[{tag:'S1',type:'NO'}]]});ridx=project.rungs.length-1;bidx=0;});
+$('del-rung').onclick=()=>edit(()=>{if(project.rungs.length===1)throw Error('Debe permanecer una línea.');const tag=current().tag;if(project.rungs.some((r,i)=>i!==ridx&&r.branches.some(b=>b.some(x=>x.tag===tag)))||project.pairs.some(x=>x.includes(tag)))throw Error('Quita primero las referencias o enclavamientos de '+tag+'.');project.rungs.splice(ridx,1);ridx=Math.max(0,ridx-1);bidx=0;});
+$('add-branch').onclick=()=>edit(()=>{const r=current();if(r.branches.length>=4)throw Error('Máximo de cuatro ramas.');r.branches.push([{tag:'S1',type:'NO'}]);bidx=r.branches.length-1;});
+$('del-branch').onclick=()=>edit(()=>{const r=current();if(r.branches.length===1)throw Error('Debe permanecer una rama.');r.branches.splice(bidx,1);bidx=Math.max(0,bidx-1);});
+$('add-contact').onclick=()=>edit(()=>{const b=current().branches[bidx];if(b.length>=8)throw Error('Máximo de ocho contactos por rama.');b.push({tag:'X1',type:'NO'});});
+$('lock-add').onclick=()=>edit(()=>{const a=$('lock-a').value,b=$('lock-b').value;if(a===b||!a||!b)throw Error('Selecciona dos bobinas distintas.');if(project.pairs.some(p=>p.includes(a)&&p.includes(b)))throw Error('El enclavamiento ya existe.');project.pairs.push([a,b]);});
+function replace(p){validate(p);project=p;ridx=bidx=0;dirty=false;blocked=false;state=empty(project);inputs={};$('preset').value=Object.hasOwn(L.presets,p.preset)?p.preset:'blank';$('check-result').replaceChildren();renderEditor();paint();status('Circuito cargado. Inicia cuando estés preparado.');log('Cargado: '+project.name);}
+function canReplace(){return !running&&(!dirty||confirm('¿Sustituir el circuito editado? Guarda o exporta primero si quieres conservarlo.'));}
+$('load').onclick=()=>{if(canReplace())replace(preset($('preset').value));};
+function safeImport(raw){
+ if(!raw||raw.format!=='JF-LADDER-1'||!raw.project)throw Error('Formato de proyecto J.F no válido.');
+ const p=raw.project;validate(p);
+ const id=typeof p.preset==='string'&&Object.hasOwn(L.presets,p.preset)?p.preset:'blank';
+ return {preset:id,name:typeof p.name==='string'?p.name.slice(0,100):L.presets[id].name,task:L.presets[id].task,pairs:p.pairs.map(x=>[...x]),rungs:p.rungs.map(r=>({tag:r.tag,type:r.type,delay:r.type==='ton'?r.delay:0,branches:r.branches.map(b=>b.map(x=>({tag:x.tag,type:x.type})))}))};
+}
+function pack(){validate(project);return JSON.stringify({format:'JF-LADDER-1',project},null,2);}
+$('save').onclick=()=>{try{localStorage.setItem(KEY,pack());dirty=false;renderEditor();status('Guardado en este navegador.','file-status');}catch(e){status('No se pudo guardar: '+e.message,'file-status');}};
+$('restore').onclick=()=>{if(!canReplace())return;try{const raw=localStorage.getItem(KEY);if(!raw)throw Error('Todavía no hay circuito guardado.');replace(safeImport(JSON.parse(raw)));status('Circuito recuperado.','file-status');}catch(e){status(e.message,'file-status');}};
+$('export').onclick=()=>{try{const url=URL.createObjectURL(new Blob([pack()],{type:'application/json'})),a=node('a');a.href=url;a.download='circuito-jf.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status('Se ha solicitado la descarga del circuito.','file-status');}catch(e){status(e.message,'file-status');}};
+$('import').onchange=async()=>{const f=$('import').files?.[0];if(!f)return;try{if(!canReplace())return;if(f.size>100000)throw Error('Archivo demasiado grande (máximo 100 kB).');const p=safeImport(JSON.parse(await f.text()));if(running)throw Error('Detén la simulación antes de importar.');replace(p);status('Circuito importado.','file-status');}catch(e){status('No se pudo importar: '+e.message,'file-status');}finally{$('import').value='';}};
+$('check').onclick=()=>{if(running)return;const box=$('check-result');box.replaceChildren();try{const results=check(project,project.preset);const n=results.filter(x=>x.ok).length;box.append(node('strong',n+' / '+results.length+' comprobaciones correctas'));for(const x of results){const p=node('p',(x.ok?'✓ ':'✗ ')+x.name+(x.detail?' · '+x.detail:''));p.className=x.ok?'lg-pass':'lg-fail';box.append(p);}}catch(e){box.textContent=e.message;}};
+$('elena').onclick=()=>{const text='Explica esta simulación didáctica de lógica de mando, sus ramas en serie/paralelo, auto-mantenimiento, temporizadores y posibles errores. No es un plano de ejecución. Circuito: '+project.name+'. '+project.rungs.map(r=>r.tag+' '+outputName(r)+(r.type==='ton'?' '+r.delay+' s':'')+' = '+r.branches.map(b=>'('+b.map(x=>x.tag+' '+x.type).join(' AND ')+')').join(' OR ')).join('; ');const e=document.getElementById('jfel-texto');if(e&&(!e.value.trim()||confirm('¿Sustituir el texto pendiente de Elena?'))){e.value=text.slice(0,1800);abrirModuloDirecto('vista-asesor-voz');e.focus();}};
+for(const b of document.querySelectorAll('[data-jflg-go]'))b.onclick=()=>{const id=b.dataset.jflgGo;if(['vista-industrial','vista-solar','vista-ve'].includes(id)&&typeof verificarYEntrar==='function')verificarYEntrar(id);else abrirModuloDirecto(id);};
+$('clear-log').onclick=()=>$('log').replaceChildren();
+buildInputs();renderEditor();paint();status('Preparado. Carga una plantilla o modifica el circuito.');log('Laboratorio preparado.');
+})();
+
+</script>
+
+<!-- ==================== VISTA URGENCIAS 24/7 ==================== -->
             <section id="vista-urgencias" class="vista-section oculto">
                 <header>
                     <button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button>
