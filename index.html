@@ -189,6 +189,7 @@
                     <div class="menu-section">
                         <div style="color: var(--azul-brillante); font-size: 0.8rem; font-weight: bold; margin: 15px 0 10px 0;">💼 GESTIÓN Y ADMINISTRACIÓN</div>
                         <ul>
+                            <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-gestion-jf')"><span>💼 Centro empresarial J.F</span></a></li>
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-facturacion')"><span>🧾 Generador de Facturas</span></a></li>
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-tarifas')"><span>💶 Tarifas y Presupuestos</span></a></li>
                             <li><a href="javascript:void(0)" onclick="abrirModuloDirecto('vista-precios')"><span>🛒 Comparador de precios</span></a></li>
@@ -241,6 +242,7 @@
                     </div>
                 </div>
 
+                <div class="seccion-bloque" style="border-top:3px solid #25b7b0"><h2 style="margin-top:0;color:#25b7b0">Centro empresarial J.F</h2><p>Clientes, trabajos, presupuestos, agenda, gastos y cobros, inventario y partes de intervención.</p><button type="button" onclick="abrirModuloDirecto('vista-gestion-jf')">Abrir centro empresarial</button></div>
                 <!-- GESTOR TÉCNICO E INTÉRPRETE MULTIMODAL CON ELENA -->
                 <div class="seccion-bloque">
                     <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
@@ -3233,13 +3235,51 @@ calculate();
                     <div id="jfpto-resumen" class="resultado-caja" aria-live="polite"></div>
                     <label style="display:flex;align-items:flex-start;gap:8px;margin:14px 0;color:#a7bacb;"><input type="checkbox" id="jfpto-confirmar"> He revisado las cantidades, precios sin IVA, mano de obra, desplazamiento, tipo de IVA y texto para el cliente.</label>
                     <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        <button type="button" id="jfpto-guardar-ge" disabled style="background:#087d79">Guardar en centro empresarial</button>
                         <button type="button" id="jfpto-pdf" disabled>Imprimir / Guardar PDF</button>
                         <button type="button" id="jfpto-wa" disabled style="background:#047857;">Compartir resumen por WhatsApp</button>
                     </div>
                 </div>
             </section>
 
-            <!-- ==================== VISTA INVERSIÓN DE GIRO ==================== -->
+            <style>
+#vista-gestion-jf {--ge-accent:#25b7b0}
+#vista-gestion-jf .ge-nav {display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#vista-gestion-jf button {width:auto;min-height:40px;white-space:normal}
+#vista-gestion-jf .ge-nav button {background:#1b2c3b;border:1px solid #334d5e}
+#vista-gestion-jf .ge-nav button[aria-pressed=true] {background:#087d79;color:white;border-color:#42c7bd}
+#vista-gestion-jf .ge-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+#vista-gestion-jf .ge-card {border:1px solid #294052;border-radius:12px;padding:18px;background:#142331;min-width:0}
+#vista-gestion-jf .ge-kpi {font-size:1.75rem;color:#e5f7f8;display:block;margin:10px 0 3px}
+#vista-gestion-jf .ge-muted {color:#a7bacb;font-size:.88rem;line-height:1.5}
+#vista-gestion-jf .ge-row {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #2a4050;padding:14px 0;overflow-wrap:anywhere}
+#vista-gestion-jf .ge-row:last-child {border-bottom:0}
+#vista-gestion-jf .ge-actions {display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#vista-gestion-jf .ge-actions button {padding:8px 12px;font-size:.85rem}
+#vista-gestion-jf .ge-danger {background:#773b3b}
+#vista-gestion-jf .ge-form {margin-bottom:20px}
+#vista-gestion-jf .ge-form input,#vista-gestion-jf .ge-form select,#vista-gestion-jf .ge-form textarea {width:100%;box-sizing:border-box}
+#vista-gestion-jf .ge-form label {display:block;font-size:.85rem;color:#b9c9d7;margin-bottom:6px}
+#vista-gestion-jf .ge-form textarea {min-height:78px;background:#192a37;color:#f0f6fd;border:1px solid #344757;border-radius:6px;padding:8px}
+#vista-gestion-jf .ge-note {border-left:3px solid #d6aa51;padding:10px 14px;background:#201e1c;color:#f1d8a1;border-radius:6px;font-size:.82rem;line-height:1.5}
+#vista-gestion-jf #jfge-status {min-height:1.2em;overflow-wrap:anywhere;color:#90dbd5}
+</style>
+<section id="vista-gestion-jf" class="vista-section oculto">
+<header><button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button><h1>Centro empresarial J.F</h1></header>
+<div class="seccion-bloque" style="border-top:3px solid #25b7b0">
+<h2 style="margin-top:0;color:#25b7b0">Gestión de servicios y presupuestos</h2>
+<p class="ge-muted">Electricidad · Climatización · Fotovoltaica · Recarga VE · KNX · Mantenimiento</p>
+<div class="ge-note">Datos locales de este navegador y dispositivo, sin cuentas, cifrado ni sincronización. Utiliza un dispositivo privado. No incluyas DNI, tarjetas bancarias ni documentos sensibles; protege las copias JSON. No es un sistema de facturación fiscal ni una contabilidad oficial.</div>
+<div class="ge-nav" id="jfge-nav" aria-label="Gestión empresarial"></div>
+<p id="jfge-status" role="status" aria-live="polite"></p>
+<div id="jfge-content"></div>
+<hr style="border:0;border-top:1px solid #334b5d;margin:24px 0">
+<div class="ge-actions"><button type="button" id="jfge-export">Exportar copia local JSON</button><label style="display:inline-block">Restaurar copia <input type="file" id="jfge-import" accept=".json,application/json"></label></div>
+<p class="ge-muted">La restauración reemplaza todos los registros del centro empresarial, no el catálogo de materiales. Guarda una copia antes. Las fotos del parte no se guardan en la base.</p>
+</div>
+</section>
+
+<!-- ==================== VISTA INVERSIÓN DE GIRO ==================== -->
             <section id="vista-vuelta-auto" class="vista-section oculto">
                 <header>
                     <button type="button" class="btn-volver" onclick="abrirModuloDirecto('vista-inicio')">⬅ Volver al Menú</button>
@@ -3829,6 +3869,7 @@ calculate();
         );
         const ready=d.valid&&$('jfpto-confirmar').checked;
         $('jfpto-pdf').disabled=$('jfpto-wa').disabled=!ready;
+        $('jfpto-guardar-ge').disabled=!ready;
     }
     function changed(){$('jfpto-confirmar').checked=false;render();}
     panel.addEventListener('input',e=>{if(e.target.id!=='jfpto-confirmar'&&!e.target.id.startsWith('jfcat-'))changed();else if(e.target.id==='jfpto-confirmar')render();});
@@ -3931,6 +3972,12 @@ calculate();
             'Base imponible: '+euro(d.base),'IVA ('+d.tax+' %): '+euro(d.iva),'TOTAL: '+euro(d.total)];
     }
     // El documento para el cliente no divulga precios de compra ni beneficio interno.
+    $('jfpto-guardar-ge').onclick=()=>{
+        const d=compute();if(!d.valid||!$('jfpto-confirmar').checked)return;
+        if(!window.confirm('¿Guardar una copia de este presupuesto en el centro empresarial?'))return;
+        const description=$('jfpto-publico').value.trim()||$('jfpto-descripcion').value.trim();
+        document.dispatchEvent(new CustomEvent('jfge-presupuesto',{cancelable:true,detail:{valid:true,title:description,description,base:d.base,tax:d.tax,cost:d.cost,detail:lines(d).slice(2).join('\n')}}));
+    };
     $('jfpto-pdf').onclick=()=>{
         const d=compute();if(!d.valid||!$('jfpto-confirmar').checked)return;
         const w=window.open('','_blank');if(!w){status.textContent='Permite ventanas emergentes para imprimir.';return;}
@@ -4134,6 +4181,90 @@ function render(){
 ['jfvl-network','jfvl-plug','jfvl-auth','jfvl-capacity'].forEach(id=>$(id).onchange=render);
 $('jfvl-start').onclick=()=>{requested=true;render()};$('jfvl-stop').onclick=()=>{requested=false;render()};$('jfvl-fault').onclick=()=>{tripped=true;requested=false;render()};$('jfvl-reset').onclick=()=>{tripped=false;requested=false;render()};render();
 })();
+</script>
+<script>
+(function(){
+'use strict';
+const empty=()=>({v:1,clients:[],jobs:[],quotes:[],ledger:[],inventory:[]});
+const states={jobs:['Pendiente','Programado','En curso','Terminado','Cancelado'],quotes:['Borrador','Enviado','Aceptado','Rechazado'],ledger:['Gasto','Cobro']};
+const fail=m=>{throw new Error(m)};
+const str=(v,max=400,required=false)=>{if(typeof v!=='string'||v.length>max||(required&&!v.trim()))fail('Texto obligatorio o demasiado largo.');return v.trim()};
+const num=(v,max=1e9)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>max)fail('Importe o cantidad no válido.');return v};
+const date=(v,optional=false)=>{if(optional&&v==='')return '';if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)fail('Fecha no válida.');return v};
+const ref=(v,optional=false)=>{if(optional&&v==='')return '';if(typeof v!=='string'||!/^[-a-zA-Z0-9_]{1,80}$/.test(v))fail('Identificador no válido.');return v};
+const choice=(v,values)=>{if(!values.includes(v))fail('Estado no válido.');return v};
+const round=x=>Math.round((x+Number.EPSILON)*100)/100;
+const total=(base,tax)=>round(base+round(base*tax/100));
+const schemas={
+clients:r=>({id:ref(r.id),name:str(r.name,120,true),phone:str(r.phone,40),email:str(r.email,120),town:str(r.town,120),notes:str(r.notes,500)}),
+jobs:r=>({id:ref(r.id),clientId:ref(r.clientId,true),quoteId:ref(r.quoteId,true),title:str(r.title,160,true),description:str(r.description,1500),date:date(r.date,true),time:r.time===''?'':(/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)?r.time:fail('Hora no válida.')),status:choice(r.status,states.jobs),base:num(r.base),tax:num(r.tax,100),done:str(r.done,2000),notes:str(r.notes,1500)}),
+quotes:r=>({id:ref(r.id),clientId:ref(r.clientId,true),title:str(r.title,160,true),description:str(r.description,1500),date:date(r.date),status:choice(r.status,states.quotes),base:num(r.base),tax:num(r.tax,100),cost:num(r.cost),detail:str(r.detail,22000)}),
+ledger:r=>({id:ref(r.id),jobId:ref(r.jobId,true),type:choice(r.type,states.ledger),date:date(r.date),amount:num(r.amount),description:str(r.description,300,true)}),
+inventory:r=>({id:ref(r.id),name:str(r.name,160,true),reference:str(r.reference,120),unit:str(r.unit,30,true),qty:num(r.qty,1e7),min:num(r.min,1e7),price:num(r.price),supplier:str(r.supplier,120)})
+};
+function validate(d){
+ if(!d||d.v!==1)fail('Formato de copia no compatible.');
+ const out=empty();for(const k of Object.keys(schemas)){if(!Array.isArray(d[k])||d[k].length>3000)fail('Lista no válida.');out[k]=d[k].map(schemas[k]);if(new Set(out[k].map(r=>r.id)).size!==out[k].length)fail('Identificadores duplicados.');}
+ const has=(k,id)=>!id||out[k].some(r=>r.id===id);
+ if(out.jobs.some(r=>!has('clients',r.clientId)||!has('quotes',r.quoteId))||out.quotes.some(r=>!has('clients',r.clientId))||out.ledger.some(r=>!has('jobs',r.jobId)))fail('Hay referencias sin registro.');
+ const links=out.jobs.filter(r=>r.quoteId).map(r=>r.quoteId);if(new Set(links).size!==links.length)fail('Un presupuesto no puede generar dos trabajos.');
+ return out;
+}
+function stats(d){const finished=d.jobs.filter(r=>r.status==='Terminado'),ids=new Set(finished.map(r=>r.id));const sum=(list,f)=>round(list.reduce((a,x)=>a+f(x),0));const base=sum(finished,r=>r.base),cost=sum(d.ledger.filter(r=>r.type==='Gasto'&&ids.has(r.jobId)),r=>r.amount);return {base,cost,contribution:round(base-cost),cash:sum(d.ledger.filter(r=>r.type==='Cobro'),r=>r.amount),general:sum(d.ledger.filter(r=>r.type==='Gasto'&&!r.jobId),r=>r.amount),pending:d.jobs.filter(r=>!['Terminado','Cancelado'].includes(r.status)).length,stock:d.inventory.filter(r=>r.qty<=r.min).length};}
+window.JFGE={empty,validate,states,round,total,stats};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+const C=window.JFGE,$=id=>document.getElementById('jfge-'+id),root=$('content');if(!C||!root)return;
+const key='jfge-gestion-v1', euro=x=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(x);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const e=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
+const msg=t=>$('status').textContent=t;
+const clone=x=>JSON.parse(JSON.stringify(x));
+let db=C.empty(),blocked=false,tab='Resumen',editing=null;
+try{const raw=localStorage.getItem(key);if(raw)db=C.validate(JSON.parse(raw));}catch(err){blocked=true;msg('No se pudo leer el almacenamiento. Restaura una copia válida; no se sobrescribirán los datos.');}
+function save(next,restore=false){try{if(blocked&&!restore)throw new Error('Almacenamiento bloqueado: restaura una copia.');const clean=C.validate(next),raw=JSON.stringify(clean);if(new Blob([raw]).size>2000000)throw new Error('La base supera 2 MB. Exporta una copia.');localStorage.setItem(key,raw);db=clean;blocked=false;return true;}catch(err){msg('No se guardó: '+err.message);return false;}}
+const lookup=(k,x)=>db[k].find(r=>r.id===x);
+const client=x=>lookup('clients',x)?.name||'Sin cliente';
+const job=x=>lookup('jobs',x)?.title||'General';
+const button=(txt,fn,cls='')=>{const b=e('button',txt,cls);b.type='button';b.onclick=fn;return b};
+const card=title=>{const n=e('div','','ge-card');if(title)n.append(e('h3',title));return n};
+const actions=(...a)=>{const n=e('div','','ge-actions');n.append(...a);return n};
+function put(k,r){const next=clone(db),i=next[k].findIndex(x=>x.id===r.id);if(i<0)next[k].push(r);else next[k][i]=r;if(save(next)){editing=null;render();msg('Registro guardado.');}}
+function remove(k,r){if(!confirm('¿Eliminar este registro?'))return;const next=clone(db);next[k]=next[k].filter(x=>x.id!==r.id);if(save(next)){render();msg('Registro eliminado.');}}
+const tabs=['Resumen','Clientes','Trabajos y agenda','Presupuestos','Gastos y cobros','Inventario','Partes de trabajo'];
+function go(t){tab=t;editing=null;render();}
+function row(container,title,desc,...buttons){const r=e('div','','ge-row'),t=e('div');t.append(e('strong',title),e('p',desc,'ge-muted'));r.append(t,actions(...buttons));container.append(r);}
+const edit=(k,r)=>button('Editar',()=>{editing={k,r};render();});
+const del=(k,r)=>button('Eliminar',()=>remove(k,r),'ge-danger');
+function form(k,title,defaults,fields){const current=editing?.k===k?editing.r:defaults,box=card(editing?.k===k?'Editar '+title:title),f=e('form','','ge-form'),g=e('div','','ge-grid'),inputs={};f.append(g);
+ for(const [name,label,type,opts] of fields){const field=e('div'),lab=e('label',label),n=e(type==='select'?'select':type==='textarea'?'textarea':'input');n.id='jfge-field-'+name;lab.htmlFor=n.id;if(type==='select'){for(const [v,t] of opts){const o=e('option',t);o.value=v;n.append(o);}}else if(type!=='textarea'){n.type=type;if(type==='number'){n.min='0';n.step='any';n.required=true;}else if(type==='text'||type==='email'||type==='tel'){n.maxLength=160;}}else n.maxLength=2000;n.value=current[name]??'';inputs[name]={n,type};field.append(lab,n);g.append(field);}
+ const submit=e('button','Guardar');submit.type='submit';submit.style.marginTop='12px';f.append(actions(submit,button('Cancelar',()=>{editing=null;render()})));f.onsubmit=event=>{event.preventDefault();const r={...current,id:current.id||id()};for(const [name,{n,type}] of Object.entries(inputs))r[name]=type==='number'?(n.value===''?NaN:Number(n.value)):n.value;put(k,r);};box.append(f);root.append(box);
+}
+const opts=(k,blank='Sin asignar',name='name')=>[['',blank],...db[k].map(r=>[r.id,r[name]])];
+const field=(n,l,t='text',o)=>[n,l,t,o];
+const states=k=>C.states[k].map(x=>[x,x]);
+function list(title,records,fn){const b=card(title);if(!records.length)b.append(e('p','Sin registros todavía.','ge-muted'));records.forEach(r=>fn(b,r));root.append(b);}
+function overview(){const s=C.stats(db),g=e('div','','ge-grid');for(const [l,v,d] of [['Trabajos abiertos',s.pending,'Pendientes, programados y en curso'],['Valor de trabajos terminados',euro(s.base),'Base sin IVA · no equivale a facturación'],['Gastos directos registrados',euro(s.cost),'Solo trabajos terminados · sin IVA'],['Resultado parcial',euro(s.contribution),'Base menos gastos directos registrados; faltan otros costes'],['Cobros anotados',euro(s.cash),'Importes recibidos con IVA, no conciliados'],['Gastos generales',euro(s.general),'Sin IVA · no asignados a trabajos'],['Referencias en mínimo',s.stock,'Revisa el inventario']]){const n=card(l);n.append(e('strong',String(v),'ge-kpi'),e('p',d,'ge-muted'));g.append(n);}root.append(g);const next=db.jobs.filter(r=>r.date&&r.date>=today()&&!['Terminado','Cancelado'].includes(r.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,8);list('Próximas intervenciones',next,(b,r)=>row(b,r.title,r.date+' '+r.time+' · '+client(r.clientId),button('Ver trabajos',()=>go('Trabajos y agenda'))));}
+function clients(){form('clients','cliente',{name:'',phone:'',email:'',town:'Alicante',notes:''},[field('name','Nombre / empresa'),field('phone','Teléfono (opcional)','tel'),field('email','Correo (opcional)','email'),field('town','Municipio'),field('notes','Observaciones de servicio','textarea')]);list('Clientes registrados',db.clients,(b,r)=>row(b,r.name,[r.town,r.phone,r.email].filter(Boolean).join(' · '),edit('clients',r),del('clients',r)));}
+function jobs(){form('jobs','trabajo',{clientId:'',quoteId:'',title:'',description:'',date:'',time:'',status:'Pendiente',base:0,tax:21,done:'',notes:''},[field('clientId','Cliente','select',opts('clients')),field('title','Trabajo'),field('description','Descripción','textarea'),field('date','Fecha de intervención','date'),field('time','Hora','time'),field('status','Estado','select',states('jobs')),field('base','Importe acordado sin IVA (€)','number'),field('tax','IVA confirmado (%)','number'),field('done','Actuación realizada','textarea'),field('notes','Observaciones / pendientes','textarea')]);const seen=[...db.jobs].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.time.localeCompare(b.time));list('Agenda y trabajos',seen,(b,r)=>row(b,r.title,client(r.clientId)+' · '+(r.date||'Sin fecha')+' '+r.time+' · '+r.status+' · '+euro(C.total(r.base,r.tax)),edit('jobs',r),del('jobs',r),button('Parte',()=>{go('Partes de trabajo');const select=$('part-select');select.value=r.id;})));}
+function convert(r){if(r.status!=='Aceptado'){msg('Marca el presupuesto como aceptado antes de crear el trabajo.');return;}if(db.jobs.some(j=>j.quoteId===r.id)){msg('Este presupuesto ya tiene un trabajo.');return;}const next=clone(db);next.jobs.push({id:id(),clientId:r.clientId,quoteId:r.id,title:r.title,description:r.description,date:'',time:'',status:'Pendiente',base:r.base,tax:r.tax,done:'',notes:''});if(save(next)){go('Trabajos y agenda');msg('Trabajo creado desde el presupuesto.');}}
+function quotes(){root.append(actions(button('Crear presupuesto con Elena',()=>{abrirModuloDirecto('vista-precios');document.getElementById('jfpto-panel')?.scrollIntoView()})));if(editing?.k==='quotes')form('quotes','presupuesto',editing.r,[field('clientId','Asignar cliente','select',opts('clients')),field('title','Nombre interno'),field('status','Estado','select',states('quotes'))]);list('Presupuestos guardados',db.quotes,(b,r)=>row(b,r.title,client(r.clientId)+' · '+r.date+' · '+r.status+' · Total '+euro(C.total(r.base,r.tax))+' · Coste previsto '+euro(r.cost)+' · Beneficio previsto '+euro(C.round(r.base-r.cost)),edit('quotes',r),button('Ver / imprimir',()=>print('PRESUPUESTO (no factura)',r.detail.replace(/^Cliente:.*$/m,'Cliente: '+client(r.clientId)))),button('Crear trabajo',()=>convert(r)),del('quotes',r)));}
+function ledger(){form('ledger','movimiento',{jobId:'',type:'Gasto',date:today(),amount:0,description:''},[field('jobId','Trabajo','select',opts('jobs','General','title')),field('type','Tipo · gasto sin IVA / cobro recibido con IVA','select',states('ledger')),field('date','Fecha','date'),field('amount','Importe (€)','number'),field('description','Concepto')]);list('Movimientos anotados', [...db.ledger].sort((a,b)=>b.date.localeCompare(a.date)),(b,r)=>row(b,r.type+' · '+euro(r.amount),r.date+' · '+job(r.jobId)+' · '+r.description,edit('ledger',r),del('ledger',r)));}
+function inventory(){form('inventory','material',{name:'',reference:'',unit:'ud',qty:0,min:0,price:0,supplier:''},[field('name','Material'),field('reference','Referencia'),field('unit','Unidad de venta'),field('qty','Existencias','number'),field('min','Nivel mínimo','number'),field('price','Coste unitario sin IVA (€)','number'),field('supplier','Proveedor')]);list('Disponibilidad registrada',db.inventory,(b,r)=>row(b,r.name+' · '+r.qty+' '+r.unit,(r.qty<=r.min?'REPOSICIÓN · ':'')+r.reference+' · '+r.supplier+' · '+euro(r.price)+'/'+r.unit+' · mínimo '+r.min,edit('inventory',r),del('inventory',r)));}
+function print(title,body,files=[]){const w=window.open('','_blank');if(!w){msg('Permite ventanas emergentes para abrir la vista de impresión.');return;}const d=w.document;d.title=title+' — J.F';const style=d.createElement('style');style.textContent='body{font:16px Arial;color:#142737;margin:35px}h1{border-bottom:3px solid #188fa7;padding-bottom:12px}p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}img{max-width:100%;max-height:340px;object-fit:contain;display:block;margin:10px 0;break-inside:avoid}button{padding:10px}@media print{button{display:none}}';d.head.append(style);const h=d.createElement('h1');h.textContent='J.F Clima & Electricidad · '+title;const p=d.createElement('p');p.textContent=body;d.body.append(h,p);const urls=[];for(const f of files){const u=URL.createObjectURL(f);urls.push(u);const im=d.createElement('img');im.src=u;im.alt='Fotografía de la intervención';d.body.append(im);}w.addEventListener('pagehide',()=>urls.forEach(u=>URL.revokeObjectURL(u)),{once:true});const b=d.createElement('button');b.textContent='Imprimir / Guardar PDF';b.onclick=()=>w.print();d.body.append(b);}
+function parts(){const b=card('Parte de intervención'),s=e('select');s.id='jfge-part-select';for(const [v,t] of opts('jobs','Selecciona un trabajo','title')){const n=e('option',t);n.value=v;s.append(n);}const photos=e('input');photos.type='file';photos.accept='image/jpeg,image/png,image/webp';photos.multiple=true;const lab=e('label','Fotos opcionales (máximo 3 de 5 MB; solo para imprimir)');b.append(e('p','Selecciona un trabajo. El parte usa la actuación y observaciones guardadas; incorpora fotos solo si tienes autorización. Firma manuscrita en el documento impreso.','ge-muted'),s,lab,photos,button('Vista de impresión',()=>{const r=lookup('jobs',s.value);if(!r){msg('Selecciona un trabajo.');return;}const files=Array.from(photos.files||[]);if(files.length>3||files.some(f=>f.size>5000000||!['image/jpeg','image/png','image/webp'].includes(f.type))){msg('Selecciona hasta 3 fotos JPG, PNG o WebP de máximo 5 MB.');return;}print('PARTE DE INTERVENCIÓN', ['Fecha de emisión: '+today(),'Cliente: '+client(r.clientId),'Trabajo: '+r.title,'Fecha de intervención: '+(r.date||'Sin indicar'),'Descripción: '+r.description,'Actuación realizada: '+(r.done||'Pendiente de documentar'),'Observaciones: '+r.notes,'Estado: '+r.status,'','Firma manuscrita del técnico: ________________________','','Firma manuscrita del cliente: ________________________','Este parte no es factura ni certificado de instalación.'].join('\n'),files);}));root.append(b);}
+function render(){root.replaceChildren();$('nav').replaceChildren();for(const t of tabs){const b=button(t,()=>go(t));b.setAttribute('aria-pressed',String(t===tab));$('nav').append(b);}({Resumen:overview,Clientes:clients,'Trabajos y agenda':jobs,Presupuestos:quotes,'Gastos y cobros':ledger,Inventario:inventory,'Partes de trabajo':parts}[tab])();}
+$('export').onclick=()=>{if(blocked){msg('No hay datos válidos disponibles para exportar.');return;}const url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));const a=e('a');a.href=url;a.download='jf-gestion-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);msg('Copia preparada; guárdala en un lugar privado.');};
+$('import').onchange=async event=>{const f=event.target.files?.[0];if(!f)return;try{if(f.size>2000000)throw new Error('Archivo demasiado grande.');const copy=C.validate(JSON.parse(await f.text()));if(confirm('¿Reemplazar TODOS los registros empresariales por esta copia?')){if(save(copy,true)){go('Resumen');msg('Copia restaurada.');}}}catch(err){msg('Copia no restaurada: '+err.message);}finally{event.target.value='';}};
+document.addEventListener('jfge-presupuesto',event=>{const r=event.detail;if(!r||!r.valid)return;const next=clone(db);next.quotes.push({id:id(),clientId:'',title:r.title.trim().slice(0,160)||'Presupuesto',description:r.description.slice(0,1500),date:today(),status:'Borrador',base:r.base,tax:r.tax,cost:r.cost,detail:r.detail});if(save(next)){event.preventDefault();abrirModuloDirecto('vista-gestion-jf');go('Presupuestos');msg('Presupuesto guardado. Asígnalo a un cliente y confirma su estado.');}else{const s=document.getElementById('jfpto-estado');if(s)s.textContent=$('status').textContent;}});
+render();
+})();
+
 </script>
 </body>
 </html>
