@@ -1,51 +1,42 @@
-// J.F Clima & Electricidad - Service Worker
-// Sube este número cada vez que cambies la app para forzar la actualización
-const CACHE_NAME = 'jf-clima-v3';
-const ASSETS = [
-  './',
-  './index.html',
-  './main.js',
-  './manifest.json',
-  './logo.png'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      // Guarda cada archivo por separado: si falta uno (ej. logo) no se rompe todo
-      Promise.all(ASSETS.map((url) => cache.add(url).catch(() => null)))
-    )
-  );
-  self.skipWaiting();
+// J.F 3.0 · red primero, caché de recursos públicos.
+const CACHE_NAME='jf-clima-v4-20261230';
+const SHELL=['./','./index.html','./main.js','./jf-elena-core.js','./manifest.json','./logo.png','./propuesta-knx.js','./correcciones.js','./modulos-extra.js','./laboratorio.js','./avisos-legales.js','./jf-fotos.js'];
+const ALLOWED=new Set(SHELL.map(x=>new URL(x,self.registration.scope).pathname));
+const INDEX=new URL('./index.html',self.registration.scope).href;
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE_NAME);
+    // El documento principal debe estar disponible; los demás recursos son opcionales.
+    await cache.add(new Request(INDEX,{cache:'reload'}));
+    await Promise.all(SHELL.filter(x=>x!=='./index.html').map(x=>cache.add(new Request(new URL(x,self.registration.scope).href,{cache:'reload'})).catch(()=>null)));
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('jf-clima-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})());
 });
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-
-  // Solo GET y solo de nuestra web; la IA (/api/) siempre por red
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
-
-  // RED PRIMERO: siempre intenta la versión nueva; sin internet usa la guardada
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok) {
-          const copia = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copia));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((res) => res || caches.match('./index.html')))
-  );
+self.addEventListener('fetch',event=>{
+  const req=event.request,u=new URL(req.url);
+  if(req.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/')||req.headers.has('authorization'))return;
+  const isNav=req.mode==='navigate';
+  const shell=ALLOWED.has(u.pathname);
+  if(!isNav&&!shell)return; // No cachear consultas, datos empresariales u otros recursos arbitrarios.
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE_NAME);
+    try{
+      const response=await fetch(req,{cache:'no-store'});
+      const isShellNav=isNav&&(u.pathname===new URL('./',self.registration.scope).pathname||u.pathname===new URL(INDEX).pathname);
+      if(response.ok&&response.type==='basic'&&(shell||isShellNav)){
+        // Mantener una sola entrada por recurso incluso con parámetros de actualización.
+        const target=isShellNav?INDEX:new URL(u.pathname,u.origin).href;
+        try{await cache.put(target,response.clone());}catch{}
+      }
+      return response;
+    } catch {
+      const match=await cache.match(new URL(u.pathname,u.origin).href);
+      if(match)return match;
+      if(isNav){const home=await cache.match(INDEX);if(home)return home;}
+      return new Response('Recurso no disponible sin conexión',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
+  })());
 });

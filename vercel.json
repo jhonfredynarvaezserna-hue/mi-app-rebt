@@ -1,23 +1,11 @@
-
 {
   "version": 2,
   "cleanUrls": true,
   "rewrites": [
-    {
-      "source": "/api/chat",
-      "destination": "/api/chat.js"
-    },
-    {
-      "source": "/api/chat-cliente",
-      "destination": "/api/chat-cliente.js"
-    },
-    {
-      "source": "/api/generar-knx",
-      "destination": "/api/generar-knx.js"
-    },
-    {
-      "source": "/api/precios",
-      "destination": "/api/precios.js"
-    }
+    { "source": "/api/chat", "destination": "/api/chat.js" },
+    { "source": "/api/chat-cliente", "destination": "/api/chat-cliente.js" },
+    { "source": "/api/generar-knx", "destination": "/api/generar-knx.js" },
+    { "source": "/api/precios", "destination": "/api/precios.js" },
+    { "source": "/api/licencia", "destination": "/api/licencia.js" }
   ]
 }

@@ -43,15 +43,17 @@ function formatearTextoElena(texto) {
 async function consultarElena(prompt, signal) {
     let res;
     try {
-        res = await fetch('/api/chat', {
+        res = window.JFElena ? await window.JFElena.fetchChat(prompt,{signal}) : await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt: prompt }),
             signal
         });
     } catch (e) {
+        if(e?.name==="AbortError")throw e;
         throw new Error("Sin conexión con el servidor. Comprueba tu internet.");
     }
+    if (!res.ok && window.JFElena) throw new Error(await window.JFElena.errorMessage(res));
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
         throw new Error(data.error || data.details || ("El servidor no respondió bien (error " + res.status + ")."));
@@ -82,8 +84,9 @@ async function comprobarClave(clave) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ clave: clave })
         });
+        if (!res.ok) return [401,403].includes(res.status)?false:null;
         const data = await res.json().catch(() => ({}));
-        return data.ok === true;
+        return typeof data.ok==="boolean"?data.ok:null;
     } catch (e) {
         return null; // sin conexión
     }
@@ -158,10 +161,12 @@ function actualizarBotonEstado() {
 
 // --- NAVEGACIÓN ENTRE MÓDULOS ---
 function abrirModuloDirecto(idVista) {
-    cancelarConversacionElena();
-    document.querySelectorAll('.vista-section').forEach(sec => sec.classList.add('oculto'));
     const destino = document.getElementById(idVista);
-    if (destino) destino.classList.remove('oculto');
+    if(!destino)return;
+    cancelarConversacionElena();
+    window.JFElena?.noteModule(idVista);
+    document.querySelectorAll('.vista-section').forEach(sec => sec.classList.add('oculto'));
+    destino.classList.remove('oculto');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -949,8 +954,8 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-            .then(reg => console.log('Service Worker registrado en J.F:', reg.scope))
+        navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' })
+            .then(reg => { console.log('Service Worker registrado en J.F:', reg.scope); reg.update().catch(()=>{}); })
             .catch(err => console.log('Error en el registro del Service Worker:', err));
     });
 }
