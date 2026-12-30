@@ -1,5 +1,5 @@
 // J.F 3.0 · red primero, caché de recursos públicos.
-const CACHE_NAME='jf-clima-v4-20261230';
+const CACHE_NAME='jf-clima-v5-20261230';
 const SHELL=['./','./index.html','./main.js','./jf-elena-core.js','./manifest.json','./logo.png','./propuesta-knx.js','./correcciones.js','./modulos-extra.js','./laboratorio.js','./avisos-legales.js','./jf-fotos.js'];
 const ALLOWED=new Set(SHELL.map(x=>new URL(x,self.registration.scope).pathname));
 const INDEX=new URL('./index.html',self.registration.scope).href;

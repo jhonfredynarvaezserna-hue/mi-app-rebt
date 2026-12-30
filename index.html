@@ -3220,7 +3220,22 @@ calculate();
                         <div class="calc-field"><label for="jfpto-cliente">Cliente (opcional, no se envía a Elena)</label><input id="jfpto-cliente" maxlength="120" type="text"></div>
                         <div class="calc-field"><label for="jfpto-publico">Descripción para el cliente (sin costes internos ni márgenes)</label><textarea id="jfpto-publico" maxlength="1000" rows="2" placeholder="Ej.: Suministro e instalación de equipo split, con los materiales y trabajos detallados."></textarea></div>
                     </div>
-                    <button type="button" id="jfpto-ia">Preparar presupuesto con Elena</button>
+                    
+<div id="jfpto-operaciones" style="border:1px solid #29636a;background:#132931;padding:14px;border-radius:10px;margin:12px 0">
+<h3 style="color:#75d8cc;margin-top:0">Elena · Presupuesto de campo</h3>
+<label for="jfpto-regcliente">Cliente registrado (solo uso local)</label>
+<select id="jfpto-regcliente"><option value="">Sin asignar</option></select>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" id="jfpto-dictar">🎙 Dictar trabajo</button>
+<button type="button" id="jfpto-guia">Datos necesarios</button>
+<button type="button" id="jfpto-borrador">Guardar borrador local</button>
+<button type="button" id="jfpto-recuperar">Recuperar borrador</button>
+<button type="button" id="jfpto-borrar-borrador">Eliminar borrador</button>
+</div>
+<p id="jfpto-operaciones-status" role="status" aria-live="polite">Dicta o escribe el trabajo sin nombres, teléfonos ni direcciones personales. Revisa antes de enviarlo a Elena. El dictado depende del navegador.</p>
+<div id="jfpto-guia-texto" hidden></div>
+</div>
+<button type="button" id="jfpto-ia">Preparar presupuesto con Elena</button>
                     <p role="status" aria-live="polite" id="jfpto-estado" style="color:#a7bacb;"></p>
                     <details id="jfpto-catalogo" style="border:1px solid var(--bordes);border-radius:8px;padding:13px;margin:12px 0;">
                         <summary style="cursor:pointer;color:var(--azul-brillante);font-weight:bold;">Catálogo de precios de compra (local, electricidad y climatización)</summary>
@@ -3965,6 +3980,75 @@ calculate();
     panel.addEventListener('input',e=>{if(e.target.id!=='jfpto-confirmar'&&!e.target.id.startsWith('jfcat-'))changed();else if(e.target.id==='jfpto-confirmar')render();});
     $('jfpto-confirmar').addEventListener('change',render);
     $('jfpto-agregar').onclick=()=>add();
+
+    // J.F 3.1: voice input, editable local draft and client linkage.
+    const draftKey='jf-presupuesto-borrador-v1';
+    const draftFields=['descripcion','cliente','publico','horas','tarifa','viaje','margen','iva'];
+    const opStatus=$('jfpto-operaciones-status');
+    const opMsg=t=>{opStatus.textContent=t;};
+    function snapshot(){
+      return {version:1,date:new Date().toISOString(),fields:Object.fromEntries(draftFields.map(k=>[k,$('jfpto-'+k).value])),client:$('jfpto-regcliente').value,items:[...rows.children].map(r=>{const f=r._fields;return {concepto:f.name.value,referencia:f.ref.value,cantidad:f.qty.value,unidad:f.unit.value,price:f.price.value};})};
+    }
+    function safeDraft(d){
+      if(!d||d.version!==1||!d.fields||!Array.isArray(d.items)||d.items.length>200||typeof d.client!=='string'||d.client.length>160)throw Error('Borrador invalido.');
+      const limits={descripcion:1800,cliente:120,publico:1000,horas:40,tarifa:40,viaje:40,margen:40,iva:40};
+      for(const k of draftFields)if(typeof d.fields[k]!=='string'||d.fields[k].length>limits[k])throw Error('Campo invalido: '+k);
+      for(const i of d.items){
+        if(!i||Object.entries({concepto:200,referencia:80,cantidad:40,unidad:40,price:40}).some(([k,max])=>typeof i[k]!=='string'||i[k].length>max))throw Error('Partida invalida.');
+      }
+      return d;
+    }
+    function busy(){return $('jfpto-ia').disabled||!!recognition;}
+    $('jfpto-borrador').onclick=()=>{
+      if(busy())return opMsg('Termina el dictado o la consulta antes de guardar.');
+      try{const data=safeDraft(snapshot());if(localStorage.getItem(draftKey)&&!window.confirm('¿Sustituir el borrador guardado?'))return;localStorage.setItem(draftKey,JSON.stringify(data));opMsg('Borrador guardado en este navegador. No se sincroniza con otros dispositivos.');}catch(e){opMsg('No se guardo: '+e.message);}
+    };
+    $('jfpto-recuperar').onclick=()=>{
+      if(busy())return opMsg('Termina el dictado o la consulta antes de recuperar.');
+      try{
+        const raw=localStorage.getItem(draftKey);if(!raw)return opMsg('No hay borrador guardado.');
+        const d=safeDraft(JSON.parse(raw));if(!window.confirm('¿Reemplazar el presupuesto que estas editando por el borrador guardado?'))return;
+        for(const k of draftFields)$('jfpto-'+k).value=d.fields[k];
+        const sel=$('jfpto-regcliente');sel.value=d.client;
+        if(!sel.value||sel.options[sel.selectedIndex]?.textContent!==d.fields.cliente)sel.value='';
+        rows.replaceChildren();
+        for(const i of d.items){add(i);const f=rows.lastElementChild._fields;f.price.value=i.price;f.offer=null;f.source.textContent=i.price===''?'Precio pendiente de confirmar':'Precio del borrador; volver a confirmar';}
+        changed();opMsg('Borrador recuperado. Revisa todos los precios y confirma de nuevo.');
+      }catch(e){opMsg('No se recupero: '+e.message);}
+    };
+    $('jfpto-borrar-borrador').onclick=()=>{try{if(window.confirm('¿Eliminar solo el borrador guardado?')){localStorage.removeItem(draftKey);opMsg('Borrador eliminado; el presupuesto abierto se conserva.');}}catch(e){opMsg('No se pudo eliminar: '+e.message);}};
+    const guide=$('jfpto-guia-texto');
+    $('jfpto-guia').onclick=()=>{
+      guide.hidden=!guide.hidden;
+      if(guide.hidden)return;
+      guide.replaceChildren(node('h4','Antes de preparar las partidas'),node('p','Electricidad: tipo de averia o instalacion, referencia y cantidad, longitud y acceso, materiales existentes y comprobaciones pendientes.'),node('p','Climatizacion: equipo y modelo si se conoce, capacidad requerida, metros de tuberia y desague, soportes, acceso, alimentacion y retirada de equipo antiguo si procede.'),node('p','En todos los casos: horas estimadas, coste interno, desplazamiento, precios confirmados sin IVA y margen. No se rellenan precios sin una fuente.'));
+    };
+    let recognition=null;
+    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const dict=$('jfpto-dictar');
+    if(!Recognition){dict.disabled=true;opMsg('El navegador no admite dictado. Puedes escribir el trabajo o usar las funciones de voz de tu dispositivo.');}
+    dict.onclick=()=>{
+      if(recognition){recognition.stop();return;}
+      if($('jfpto-ia').disabled)return opMsg('Espera a que Elena termine.');
+      try{
+        const r=new Recognition();recognition=r;r.lang='es-ES';r.interimResults=false;r.continuous=false;
+        r.onresult=ev=>{const text=Array.from(ev.results).map(x=>x[0].transcript).join(' ').trim();const desc=$('jfpto-descripcion');desc.value=(desc.value.trim()+' '+text).trim().slice(0,1800);changed();opMsg('Dictado incorporado. Corrige el texto y pulsa Preparar presupuesto con Elena.');};
+        r.onerror=()=>{opMsg('No se pudo reconocer la voz. Puedes escribir el trabajo.');};
+        r.onend=()=>{recognition=null;dict.textContent='🎙 Dictar trabajo';};
+        r.start();dict.textContent='Detener dictado';opMsg('Escuchando. No se enviara ninguna consulta automaticamente.');
+      }catch(e){recognition=null;dict.textContent='🎙 Dictar trabajo';opMsg('No se pudo abrir el microfono.');}
+    };
+    document.addEventListener('jf31-job',ev=>{
+      if(busy())return opMsg('Termina el dictado o la consulta en curso.');
+      const r=ev.detail;if(!r||typeof r.title!=='string'||typeof r.description!=='string')return;
+      if(($('jfpto-descripcion').value.trim()||rows.children.length)&&!window.confirm('¿Empezar un presupuesto nuevo? Guarda primero el borrador si deseas conservar el actual.'))return;
+      rows.replaceChildren();$('jfpto-descripcion').value=(r.title+'\n'+r.description).slice(0,1800);
+      $('jfpto-publico').value='';$('jfpto-horas').value='';$('jfpto-viaje').value='';
+      $('jfpto-regcliente').value=r.clientId||'';$('jfpto-regcliente').onchange();
+      changed();opMsg('Trabajo incorporado. Comprueba que no hay datos personales en la descripcion antes de consultar a Elena.');
+      ev.preventDefault();abrirModuloDirecto('vista-precios');panel.scrollIntoView();
+    });
+
     // Integración del predimensionado de vivienda: añade partidas, nunca sustituye las existentes.
     document.addEventListener('jfiv-partidas',event=>{
         const d=event.detail;
@@ -4067,7 +4151,7 @@ calculate();
         const d=compute();if(!d.valid||!$('jfpto-confirmar').checked)return;
         if(!window.confirm('¿Guardar una copia de este presupuesto en el centro empresarial?'))return;
         const description=$('jfpto-publico').value.trim()||$('jfpto-descripcion').value.trim();
-        document.dispatchEvent(new CustomEvent('jfge-presupuesto',{cancelable:true,detail:{valid:true,title:description,description,base:d.base,tax:d.tax,cost:d.cost,detail:lines(d).slice(2).join('\n')}}));
+        document.dispatchEvent(new CustomEvent('jfge-presupuesto',{cancelable:true,detail:{valid:true,clientId:$('jfpto-regcliente').value,clientName:$('jfpto-cliente').value,title:description,description,base:d.base,tax:d.tax,cost:d.cost,detail:lines(d).slice(2).join('\n')}}));
     };
     $('jfpto-pdf').onclick=()=>{
         const d=compute();if(!d.valid||!$('jfpto-confirmar').checked)return;
@@ -4342,17 +4426,26 @@ const states=k=>C.states[k].map(x=>[x,x]);
 function list(title,records,fn){const b=card(title);if(!records.length)b.append(e('p','Sin registros todavía.','ge-muted'));records.forEach(r=>fn(b,r));root.append(b);}
 function overview(){const s=C.stats(db),g=e('div','','ge-grid');for(const [l,v,d] of [['Trabajos abiertos',s.pending,'Pendientes, programados y en curso'],['Valor de trabajos terminados',euro(s.base),'Base sin IVA · no equivale a facturación'],['Gastos directos registrados',euro(s.cost),'Solo trabajos terminados · sin IVA'],['Resultado parcial',euro(s.contribution),'Base menos gastos directos registrados; faltan otros costes'],['Cobros anotados',euro(s.cash),'Importes recibidos con IVA, no conciliados'],['Gastos generales',euro(s.general),'Sin IVA · no asignados a trabajos'],['Referencias en mínimo',s.stock,'Revisa el inventario']]){const n=card(l);n.append(e('strong',String(v),'ge-kpi'),e('p',d,'ge-muted'));g.append(n);}root.append(g);const next=db.jobs.filter(r=>r.date&&r.date>=today()&&!['Terminado','Cancelado'].includes(r.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,8);list('Próximas intervenciones',next,(b,r)=>row(b,r.title,r.date+' '+r.time+' · '+client(r.clientId),button('Ver trabajos',()=>go('Trabajos y agenda'))));}
 function clients(){form('clients','cliente',{name:'',phone:'',email:'',town:'Alicante',notes:''},[field('name','Nombre / empresa'),field('phone','Teléfono (opcional)','tel'),field('email','Correo (opcional)','email'),field('town','Municipio'),field('notes','Observaciones de servicio','textarea')]);list('Clientes registrados',db.clients,(b,r)=>row(b,r.name,[r.town,r.phone,r.email].filter(Boolean).join(' · '),edit('clients',r),del('clients',r)));}
-function jobs(){form('jobs','trabajo',{clientId:'',quoteId:'',title:'',description:'',date:'',time:'',status:'Pendiente',base:0,tax:21,done:'',notes:''},[field('clientId','Cliente','select',opts('clients')),field('title','Trabajo'),field('description','Descripción','textarea'),field('date','Fecha de intervención','date'),field('time','Hora','time'),field('status','Estado','select',states('jobs')),field('base','Importe acordado sin IVA (€)','number'),field('tax','IVA confirmado (%)','number'),field('done','Actuación realizada','textarea'),field('notes','Observaciones / pendientes','textarea')]);const seen=[...db.jobs].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.time.localeCompare(b.time));list('Agenda y trabajos',seen,(b,r)=>row(b,r.title,client(r.clientId)+' · '+(r.date||'Sin fecha')+' '+r.time+' · '+r.status+' · '+euro(C.total(r.base,r.tax)),edit('jobs',r),del('jobs',r),button('Parte',()=>{go('Partes de trabajo');const select=$('part-select');select.value=r.id;})));}
+function jobs(){form('jobs','trabajo',{clientId:'',quoteId:'',title:'',description:'',date:'',time:'',status:'Pendiente',base:0,tax:21,done:'',notes:''},[field('clientId','Cliente','select',opts('clients')),field('title','Trabajo'),field('description','Descripción','textarea'),field('date','Fecha de intervención','date'),field('time','Hora','time'),field('status','Estado','select',states('jobs')),field('base','Importe acordado sin IVA (€)','number'),field('tax','IVA confirmado (%)','number'),field('done','Actuación realizada','textarea'),field('notes','Observaciones / pendientes','textarea')]);const seen=[...db.jobs].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.time.localeCompare(b.time));list('Agenda y trabajos',seen,(b,r)=>row(b,r.title,client(r.clientId)+' · '+(r.date||'Sin fecha')+' '+r.time+' · '+r.status+' · '+euro(C.total(r.base,r.tax)),edit('jobs',r),del('jobs',r),button('Presupuestar con Elena',()=>{document.dispatchEvent(new CustomEvent('jf31-job',{cancelable:true,detail:{title:r.title,description:r.description,clientId:r.clientId}}));}),button('Parte',()=>{go('Partes de trabajo');const select=$('part-select');select.value=r.id;})));}
 function convert(r){if(r.status!=='Aceptado'){msg('Marca el presupuesto como aceptado antes de crear el trabajo.');return;}if(db.jobs.some(j=>j.quoteId===r.id)){msg('Este presupuesto ya tiene un trabajo.');return;}const next=clone(db);next.jobs.push({id:id(),clientId:r.clientId,quoteId:r.id,title:r.title,description:r.description,date:'',time:'',status:'Pendiente',base:r.base,tax:r.tax,done:'',notes:''});if(save(next)){go('Trabajos y agenda');msg('Trabajo creado desde el presupuesto.');}}
 function quotes(){root.append(actions(button('Crear presupuesto con Elena',()=>{abrirModuloDirecto('vista-precios');document.getElementById('jfpto-panel')?.scrollIntoView()})));if(editing?.k==='quotes')form('quotes','presupuesto',editing.r,[field('clientId','Asignar cliente','select',opts('clients')),field('title','Nombre interno'),field('status','Estado','select',states('quotes'))]);list('Presupuestos guardados',db.quotes,(b,r)=>row(b,r.title,client(r.clientId)+' · '+r.date+' · '+r.status+' · Total '+euro(C.total(r.base,r.tax))+' · Coste previsto '+euro(r.cost)+' · Beneficio previsto '+euro(C.round(r.base-r.cost)),edit('quotes',r),button('Ver / imprimir',()=>print('PRESUPUESTO (no factura)',r.detail.replace(/^Cliente:.*$/m,'Cliente: '+client(r.clientId)))),button('Crear trabajo',()=>convert(r)),del('quotes',r)));}
 function ledger(){form('ledger','movimiento',{jobId:'',type:'Gasto',date:today(),amount:0,description:''},[field('jobId','Trabajo','select',opts('jobs','General','title')),field('type','Tipo · gasto sin IVA / cobro recibido con IVA','select',states('ledger')),field('date','Fecha','date'),field('amount','Importe (€)','number'),field('description','Concepto')]);list('Movimientos anotados', [...db.ledger].sort((a,b)=>b.date.localeCompare(a.date)),(b,r)=>row(b,r.type+' · '+euro(r.amount),r.date+' · '+job(r.jobId)+' · '+r.description,edit('ledger',r),del('ledger',r)));}
 function inventory(){form('inventory','material',{name:'',reference:'',unit:'ud',qty:0,min:0,price:0,supplier:''},[field('name','Material'),field('reference','Referencia'),field('unit','Unidad de venta'),field('qty','Existencias','number'),field('min','Nivel mínimo','number'),field('price','Coste unitario sin IVA (€)','number'),field('supplier','Proveedor')]);list('Disponibilidad registrada',db.inventory,(b,r)=>row(b,r.name+' · '+r.qty+' '+r.unit,(r.qty<=r.min?'REPOSICIÓN · ':'')+r.reference+' · '+r.supplier+' · '+euro(r.price)+'/'+r.unit+' · mínimo '+r.min,edit('inventory',r),del('inventory',r)));}
 function print(title,body,files=[]){const w=window.open('','_blank');if(!w){msg('Permite ventanas emergentes para abrir la vista de impresión.');return;}const d=w.document;d.title=title+' — J.F';const style=d.createElement('style');style.textContent='body{font:16px Arial;color:#142737;margin:35px}h1{border-bottom:3px solid #188fa7;padding-bottom:12px}p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}img{max-width:100%;max-height:340px;object-fit:contain;display:block;margin:10px 0;break-inside:avoid}button{padding:10px}@media print{button{display:none}}';d.head.append(style);const h=d.createElement('h1');h.textContent='J.F Clima & Electricidad · '+title;const p=d.createElement('p');p.textContent=body;d.body.append(h,p);const urls=[];for(const f of files){const u=URL.createObjectURL(f);urls.push(u);const im=d.createElement('img');im.src=u;im.alt='Fotografía de la intervención';d.body.append(im);}w.addEventListener('pagehide',()=>urls.forEach(u=>URL.revokeObjectURL(u)),{once:true});const b=d.createElement('button');b.textContent='Imprimir / Guardar PDF';b.onclick=()=>w.print();d.body.append(b);}
 function parts(){const b=card('Parte de intervención'),s=e('select');s.id='jfge-part-select';for(const [v,t] of opts('jobs','Selecciona un trabajo','title')){const n=e('option',t);n.value=v;s.append(n);}const photos=e('input');photos.type='file';photos.accept='image/jpeg,image/png,image/webp';photos.multiple=true;const lab=e('label','Fotos opcionales (máximo 3 de 5 MB; solo para imprimir)');b.append(e('p','Selecciona un trabajo. El parte usa la actuación y observaciones guardadas; incorpora fotos solo si tienes autorización. Firma manuscrita en el documento impreso.','ge-muted'),s,lab,photos,button('Vista de impresión',()=>{const r=lookup('jobs',s.value);if(!r){msg('Selecciona un trabajo.');return;}const files=Array.from(photos.files||[]);if(files.length>3||files.some(f=>f.size>5000000||!['image/jpeg','image/png','image/webp'].includes(f.type))){msg('Selecciona hasta 3 fotos JPG, PNG o WebP de máximo 5 MB.');return;}print('PARTE DE INTERVENCIÓN', ['Fecha de emisión: '+today(),'Cliente: '+client(r.clientId),'Trabajo: '+r.title,'Fecha de intervención: '+(r.date||'Sin indicar'),'Descripción: '+r.description,'Actuación realizada: '+(r.done||'Pendiente de documentar'),'Observaciones: '+r.notes,'Estado: '+r.status,'','Firma manuscrita del técnico: ________________________','','Firma manuscrita del cliente: ________________________','Este parte no es factura ni certificado de instalación.'].join('\n'),files);}));root.append(b);}
-function render(){root.replaceChildren();$('nav').replaceChildren();for(const t of tabs){const b=button(t,()=>go(t));b.setAttribute('aria-pressed',String(t===tab));$('nav').append(b);}({Resumen:overview,Clientes:clients,'Trabajos y agenda':jobs,Presupuestos:quotes,'Gastos y cobros':ledger,Inventario:inventory,'Partes de trabajo':parts}[tab])();}
+
+function refreshBudgetClients(){
+ const s=document.getElementById('jfpto-regcliente'),n=document.getElementById('jfpto-cliente');if(!s||!n)return;
+ const old=s.value;s.replaceChildren();
+ for(const [v,t] of opts('clients')){const o=e('option',t);o.value=v;s.append(o);}
+ s.value=db.clients.some(x=>x.id===old)?old:'';
+ s.onchange=()=>{n.value=lookup('clients',s.value)?.name.slice(0,120)||'';n.dispatchEvent(new Event('input',{bubbles:true}));};
+ n.oninput=()=>{if(lookup('clients',s.value)?.name.slice(0,120)!==n.value)s.value='';};
+}
+function render(){refreshBudgetClients();root.replaceChildren();$('nav').replaceChildren();for(const t of tabs){const b=button(t,()=>go(t));b.setAttribute('aria-pressed',String(t===tab));$('nav').append(b);}({Resumen:overview,Clientes:clients,'Trabajos y agenda':jobs,Presupuestos:quotes,'Gastos y cobros':ledger,Inventario:inventory,'Partes de trabajo':parts}[tab])();}
 $('export').onclick=()=>{if(blocked){msg('No hay datos válidos disponibles para exportar.');return;}const url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));const a=e('a');a.href=url;a.download='jf-gestion-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);msg('Copia preparada; guárdala en un lugar privado.');};
 $('import').onchange=async event=>{const f=event.target.files?.[0];if(!f)return;try{if(f.size>2000000)throw new Error('Archivo demasiado grande.');const copy=C.validate(JSON.parse(await f.text()));if(confirm('¿Reemplazar TODOS los registros empresariales por esta copia?')){if(save(copy,true)){go('Resumen');msg('Copia restaurada.');}}}catch(err){msg('Copia no restaurada: '+err.message);}finally{event.target.value='';}};
-document.addEventListener('jfge-presupuesto',event=>{const r=event.detail;if(!r||!r.valid)return;const next=clone(db);next.quotes.push({id:id(),clientId:'',title:r.title.trim().slice(0,160)||'Presupuesto',description:r.description.slice(0,1500),date:today(),status:'Borrador',base:r.base,tax:r.tax,cost:r.cost,detail:r.detail});if(save(next)){event.preventDefault();abrirModuloDirecto('vista-gestion-jf');go('Presupuestos');msg('Presupuesto guardado. Asígnalo a un cliente y confirma su estado.');}else{const s=document.getElementById('jfpto-estado');if(s)s.textContent=$('status').textContent;}});
+document.addEventListener('jfge-presupuesto',event=>{const r=event.detail;if(!r||!r.valid)return;const next=clone(db);next.quotes.push({id:id(),clientId:lookup('clients',r.clientId)?.name.slice(0,120)===r.clientName&&r.clientName?r.clientId:'',title:r.title.trim().slice(0,160)||'Presupuesto',description:r.description.slice(0,1500),date:today(),status:'Borrador',base:r.base,tax:r.tax,cost:r.cost,detail:r.detail});if(save(next)){event.preventDefault();abrirModuloDirecto('vista-gestion-jf');go('Presupuestos');msg('Presupuesto guardado. Revisa cliente y estado antes de emitirlo.');}else{const s=document.getElementById('jfpto-estado');if(s)s.textContent=$('status').textContent;}});
 render();
 })();
 
